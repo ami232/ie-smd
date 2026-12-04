@@ -33,7 +33,7 @@ You build `ledger` along this path in your own GitHub repository, lab by lab. In
 | 8 | [Backend APIs with FastAPI](topics/08-fastapi/index.md) |
 | 9 | [Testing and continuous integration](topics/09-testing/index.md) |
 | 10 | [Frontend fundamentals and API consumption](topics/10-frontend/index.md) |
-| 11 | Containers, Docker and configuration |
+| 11 | [Containers, Docker and configuration](topics/11-docker/index.md) |
 | 12 | Cloud fundamentals and container registries (Azure) |
 | 13 | Cloud deployment and secrets (Azure) |
 | 14 | Final presentations |
