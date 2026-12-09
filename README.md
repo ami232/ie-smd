@@ -14,7 +14,7 @@ The running example is **ledger**, a small fintech application that records acco
  S3–S7   laptop:  python script ──▶ structured package ──▶ SQLite database
  S8–S10  laptop:  frontend ──▶ FastAPI ──▶ SQLite
  S11     laptop:  the same parts in Docker Compose, with PostgreSQL
- S12–S13 Azure:   Static Web Apps ──▶ Container Apps ──▶ PostgreSQL
+ S12–S13 Azure:   frontend (Container App) ──▶ API (Container App) ──▶ PostgreSQL
 ```
 
 You build `ledger` along this path in your own GitHub repository, lab by lab. In the **group project**, your team builds one product of its own choice (an invoicing system for freelancers, a shared-household budget, a micro-lending platform…) in one shared repository, where each member owns one module and applies the same steps to it. Everything about the group project is on Blackboard.
@@ -46,10 +46,10 @@ We build everything **on your own machine first**. You run the database and the 
 We use **Microsoft Azure**. The syllabus describes the cloud part with Google Cloud names. The concepts are the same, and this is the equivalent we use:
 
 | Concept | Google Cloud (used in the syllabus) | Azure (used in this course) |
-|---|---|
+|---|---|---|
 | Private registry for container images | Artifact Registry | Azure Container Registry |
 | Serverless containers for the API | Cloud Run | Azure Container Apps |
-| Hosting for the web frontend | App Engine | Azure Static Web Apps |
+| Hosting for the web frontend | App Engine | Azure Container Apps (an nginx container) |
 | Managed relational database | Cloud SQL | Azure Database for PostgreSQL |
 | Secrets | Secret Manager | Container Apps secrets / Key Vault |
 

@@ -68,7 +68,7 @@ con.execute("PRAGMA foreign_keys = ON")
 ```
 
 ```text
-<sqlite3.Cursor object at 0x7eafeb84bcc0>
+<sqlite3.Cursor object at 0x704a37e13c40>
 ```
 
 ```python
@@ -81,7 +81,7 @@ con.execute("""
 ```
 
 ```text
-<sqlite3.Cursor object at 0x7eafeb84bbc0>
+<sqlite3.Cursor object at 0x704a37e13b40>
 ```
 
 ```python
@@ -98,7 +98,7 @@ con.execute("""
 ```
 
 ```text
-<sqlite3.Cursor object at 0x7eafeb84bcc0>
+<sqlite3.Cursor object at 0x704a37e13c40>
 ```
 
 ```python
@@ -118,7 +118,7 @@ con.executemany("INSERT INTO accounts (name) VALUES (?)", [("checking",), ("savi
 ```
 
 ```text
-<sqlite3.Cursor object at 0x7eafeb84bbc0>
+<sqlite3.Cursor object at 0x704a37e13b40>
 ```
 
 ```python
@@ -137,7 +137,7 @@ con.executemany(
 ```
 
 ```text
-<sqlite3.Cursor object at 0x7eafeb84bcc0>
+<sqlite3.Cursor object at 0x704a37e13c40>
 ```
 
 ```python
