@@ -113,7 +113,7 @@ While Azure registers them, create the resource group of `ledger` in your region
 <details>
 <summary>✅ <b>What you should see</b></summary>
 
-A table with `rg-ledger`, your region and `Succeeded`. If you get `RequestDisallowedByAzure`, the region is not in your list: correct `LOCATION`, load the file again and repeat.
+A table with `rg-ledger`, your region and `Succeeded`. Azure creates a resource group in any region: the list of your subscription applies to the resources inside it, so a wrong region shows up in the next command.
 
 </details>
 
@@ -133,6 +133,8 @@ az acr create --resource-group "$RG" --name "$ACR" --sku Basic --output table
 <summary>✅ <b>What you should see</b></summary>
 
 After a few seconds, a table with the name of your registry, `Basic`, and the **login server**, `<your registry>.azurecr.io`. In the portal, open the resource group `rg-ledger`: the registry is in it.
+
+If you get `RequestDisallowedByAzure`, your resource group is in a region that is not in your list, and the registry is created in the region of its group. Delete the group with `az group delete --name "$RG"`, correct `LOCATION`, load the file again, and create the group and the registry again.
 
 </details>
 
