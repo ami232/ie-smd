@@ -314,10 +314,10 @@ The two databases are still not identical. PostgreSQL is stricter than SQLite: i
 
 An image contains programs compiled for one processor architecture. On a Mac with Apple Silicon, `docker build` produces an image for `linux/arm64`; most cloud servers, and many laptops, are `linux/amd64` (see [Processor architectures](../01-dev-environments/notes.md#processor-architectures)). An `arm64` image doesn't start on an `amd64` server: it fails with `exec format error`.
 
-`docker buildx build` can build for another **platform**:
+`docker build` can build for another **platform**, with `--platform`:
 
 ```bash
-docker buildx build --platform linux/amd64 -t ledger-api:amd64 .
+docker build --platform linux/amd64 -t ledger-api:amd64 .
 ```
 
 Docker runs the instructions of the Dockerfile under emulation, so on an Apple Silicon Mac it takes several times longer than a normal build. The Dockerfile itself doesn't change: the base image is published for both architectures, and uv installs the right version of each package, such as the compiled parts of psycopg. On an `amd64` laptop, a normal `docker build` already produces this platform.

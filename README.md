@@ -34,7 +34,7 @@ You build `ledger` along this path in your own GitHub repository, lab by lab. In
 | 9 | [Testing and continuous integration](topics/09-testing/index.md) |
 | 10 | [Frontend fundamentals and API consumption](topics/10-frontend/index.md) |
 | 11 | [Containers, Docker and configuration](topics/11-docker/index.md) |
-| 12 | Cloud fundamentals and container registries (Azure) |
+| 12 | [The cloud and container registries](topics/12-cloud-registry/index.md) |
 | 13 | Cloud deployment and secrets (Azure) |
 | 14 | Final presentations |
 | 15 | Final exam |

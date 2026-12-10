@@ -18,7 +18,7 @@ By the end of the session you should be able to:
 - [ ] Describe an application with several services in `compose.yaml`, connect them by service name, and start the API only when the database is healthy.
 - [ ] Read the configuration of an application from environment variables, with defaults for development, and keep secrets in `.env`, documented in `.env.example`.
 - [ ] Explain the differences between development and production, and move an application from SQLite to PostgreSQL by changing its database URL.
-- [ ] Build an image for another processor architecture with `docker buildx build --platform`.
+- [ ] Build an image for another processor architecture with `docker build --platform`.
 
 ## How to study this session
 

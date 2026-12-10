@@ -452,7 +452,7 @@ The same balances: the command line in the container uses the same `DATABASE_URL
 Cloud servers usually run on `amd64` processors. Build the image of the API for that platform:
 
 ```bash
-docker buildx build --platform linux/amd64 -t ledger-api:amd64 .
+docker build --platform linux/amd64 -t ledger-api:amd64 .
 ```
 
 <details>
