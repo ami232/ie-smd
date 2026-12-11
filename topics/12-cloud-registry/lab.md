@@ -93,10 +93,10 @@ Every command from here on uses these variables. **When you open a new terminal,
 
 ## 3. A resource group and a registry
 
-Register the resource providers that `ledger` needs in Azure: the registry, Container Apps, their logs, PostgreSQL and managed identities. You do this once per subscription, and it takes a few minutes, so start it now:
+Register the resource providers that `ledger` needs in Azure: the registry, Container Apps, their logs, Azure SQL and managed identities. You do this once per subscription, and it takes a few minutes, so start it now:
 
 ```bash
-for p in Microsoft.ContainerRegistry Microsoft.App Microsoft.OperationalInsights Microsoft.DBforPostgreSQL Microsoft.ManagedIdentity; do
+for p in Microsoft.ContainerRegistry Microsoft.App Microsoft.OperationalInsights Microsoft.Sql Microsoft.ManagedIdentity; do
   az provider register --namespace "$p"
 done
 ```

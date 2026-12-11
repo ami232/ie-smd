@@ -23,7 +23,7 @@ Cloud providers sell hundreds of services, but they fall into a few kinds, depen
 > - **SaaS** (*software as a service*): you use a finished application through the browser, and configure it. Example: Microsoft 365, GitHub.
 > - **Serverless**: a kind of PaaS where you don't choose or size any server at all. The platform starts copies of your program when requests arrive, stops them when there are none, and charges you only for the time they run.
 
-The further down the list, the less you control and the less you have to look after. A **managed service** is a service of this kind for a common need: a managed database such as **Azure Database for PostgreSQL** is a PostgreSQL server that the provider installs, updates, backs up and restarts for you; you only create databases and connect to them.
+The further down the list, the less you control and the less you have to look after. A **managed service** is a service of this kind for a common need: a managed database such as **Azure SQL Database** is a database server that the provider installs, updates, backs up and restarts for you; you only create databases and connect to them. Its serverless tier also pauses when nobody uses it.
 
 For `ledger`, the plan is the same three parts as in Docker Compose, each on a service that suits it:
 
@@ -32,7 +32,7 @@ For `ledger`, the plan is the same three parts as in Docker Compose, each on a s
 | The images | built by `docker compose up --build` | built by GitHub Actions, kept in **Azure Container Registry** |
 | The API | the service `api` | a **Container App**, serverless |
 | The web page | the service `web`, nginx | a second **Container App**, from the image of nginx with the page |
-| The database | the service `db`, PostgreSQL in a container with a volume | **Azure Database for PostgreSQL**, managed |
+| The database | the service `db`, PostgreSQL in a container with a volume | **Azure SQL Database**, managed and serverless |
 
 This page covers the first row: the images, in a registry.
 
@@ -93,7 +93,7 @@ az group show --name rg-ledger --query id --output tsv
 
 prints only the identifier of the group, which you can keep in a shell variable, `RG_ID=$(az group show ...)`, and pass to the next command. Long commands are split over several lines with `\` at the end of each line, and values that change from student to student, your region or the name of your registry, are kept in variables at the top, so that the commands themselves are the same for everyone.
 
-Before a subscription can create a kind of resource for the first time, the **resource provider** of that service has to be registered in it, once: `Microsoft.ContainerRegistry` for registries, `Microsoft.App` for Container Apps, `Microsoft.DBforPostgreSQL` for the database. `az provider register` does it, and it takes a few minutes. If you forget, the first command for that service fails with a message that says which provider is missing.
+Before a subscription can create a kind of resource for the first time, the **resource provider** of that service has to be registered in it, once: `Microsoft.ContainerRegistry` for registries, `Microsoft.App` for Container Apps, `Microsoft.Sql` for the database. `az provider register` does it, and it takes a few minutes. If you forget, the first command for that service fails with a message that says which provider is missing.
 
 ## Container registries
 

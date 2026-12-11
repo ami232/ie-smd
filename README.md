@@ -8,13 +8,13 @@ Every session follows the same pattern. First, a short explanation of the ideas 
 
 ## The application we build: a personal ledger
 
-The running example is **ledger**, a small fintech application that records accounts and transactions and computes balances and spending by category. It starts in session 3 as a 30-line Python script that reads a CSV file. It ends in session 13 as a three-part system running on Azure: a web dashboard, a REST API and a PostgreSQL database.
+The running example is **ledger**, a small fintech application that records accounts and transactions and computes balances and spending by category. It starts in session 3 as a 30-line Python script that reads a CSV file. It ends in session 13 as a three-part system running on Azure: a web dashboard, a REST API and an Azure SQL database.
 
 ```text
  S3–S7   laptop:  python script ──▶ structured package ──▶ SQLite database
  S8–S10  laptop:  frontend ──▶ FastAPI ──▶ SQLite
  S11     laptop:  the same parts in Docker Compose, with PostgreSQL
- S12–S13 Azure:   frontend (Container App) ──▶ API (Container App) ──▶ PostgreSQL
+ S12–S13 Azure:   frontend (Container App) ──▶ API (Container App) ──▶ Azure SQL (serverless)
 ```
 
 You build `ledger` along this path in your own GitHub repository, lab by lab. In the **group project**, your team builds one product of its own choice (an invoicing system for freelancers, a shared-household budget, a micro-lending platform…) in one shared repository, where each member owns one module and applies the same steps to it. Everything about the group project is on Blackboard.
@@ -35,7 +35,7 @@ You build `ledger` along this path in your own GitHub repository, lab by lab. In
 | 10 | [Frontend fundamentals and API consumption](topics/10-frontend/index.md) |
 | 11 | [Containers, Docker and configuration](topics/11-docker/index.md) |
 | 12 | [The cloud and container registries](topics/12-cloud-registry/index.md) |
-| 13 | Cloud deployment and secrets (Azure) |
+| 13 | [Cloud deployment and secrets](topics/13-cloud-deployment/index.md) |
 | 14 | Final presentations |
 | 15 | Final exam |
 
@@ -50,7 +50,7 @@ We use **Microsoft Azure**. The syllabus describes the cloud part with Google Cl
 | Private registry for container images | Artifact Registry | Azure Container Registry |
 | Serverless containers for the API | Cloud Run | Azure Container Apps |
 | Hosting for the web frontend | App Engine | Azure Container Apps (an nginx container) |
-| Managed relational database | Cloud SQL | Azure Database for PostgreSQL |
+| Managed relational database | Cloud SQL | Azure SQL Database (serverless) |
 | Secrets | Secret Manager | Container Apps secrets / Key Vault |
 
 ## Evaluation
@@ -58,11 +58,11 @@ We use **Microsoft Azure**. The syllabus describes the cloud part with Google Cl
 | Component | Weight |
 |---|---|
 | Class participation | 10 % |
-| Individual work: five checkpoints of your own repository | 40 % |
+| Individual work: four checkpoints of your own repository | 40 % |
 | Group work, with individual assessment | 30 % |
 | Final exam (multiple choice and written answers) | 20 % |
 
-**Individual work.** The labs are done in class, in your own repository. Five times during the course, you submit your repository on Blackboard as a **checkpoint**. From checkpoint 2 on, you mark the commit you want graded with a tag (`cp2`, `cp3`…) and submit the link to that commit; the lab of each checkpoint explains how.
+**Individual work.** The labs are done in class, in your own repository. Four times during the course, you submit your repository on Blackboard as a **checkpoint**. From checkpoint 2 on, you mark the commit you want graded with a tag (`cp2`, `cp3`…) and submit the link to that commit; the lab of each checkpoint explains how.
 
 | Checkpoint | What your repository shows |
 |---|---|
@@ -70,9 +70,8 @@ We use **Microsoft Azure**. The syllabus describes the cloud part with Google Cl
 | 2 · Structure and data | the application as a package, with a database |
 | 3 · API and tests | a REST API with tests that pass |
 | 4 · Frontend and containers | a web page that uses the API, and Docker Compose with its configuration |
-| 5 · Cloud | the application running on Azure |
 
-A checkpoint can include a short written check, in class, about your own repository: it is part of that checkpoint's grade.
+A checkpoint can include a short check about your own repository, which the whole class takes at the same time: it is part of that checkpoint's grade.
 
 **Group work.** Your team's product, its final presentation and demo, and your own part in it: your module, your pull requests and reviews, and your answers to questions about the code.
 
