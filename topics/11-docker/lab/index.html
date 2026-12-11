@@ -1,0 +1,2823 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Material docente — estadística, machine learning y desarrollo de software">
+      
+      
+      
+        <link rel="canonical" href="https://alberpro.com/ie-smd/topics/11-docker/lab/">
+      
+      
+        <link rel="prev" href="../notes/">
+      
+      
+        <link rel="next" href="../../12-cloud-registry/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Lab: the ledger in containers - IE · Software Management & Development</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-the-ledger-in-containers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="IE · Software Management &amp; Development" class="md-header__button md-logo" aria-label="IE · Software Management & Development" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IE · Software Management & Development
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab: the ledger in containers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="IE · Software Management &amp; Development" class="md-nav__button md-logo" aria-label="IE · Software Management & Development" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IE · Software Management & Development
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Management &amp; Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-dev-environments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Development environments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Development environments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: know your machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/machine_card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-linux-shell/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Linux and the shell
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Linux and the shell
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The shell and the system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting up the course environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a ledger in the shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-python-uv/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Python projects with uv
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Python projects with uv
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-python-uv/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python projects and environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-python-uv/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger becomes a Python project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04-dependencies-tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Dependencies and developer tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Dependencies and developer tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-dependencies-tools/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies and the lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-dependencies-tools/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: writing and checking the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-git-collaboration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Git and collaboration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5. Git and collaboration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-git-collaboration/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version control with Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-git-collaboration/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: your app's repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../06-project-structure/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Software design and project structure
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. Software design and project structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-project-structure/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software design and project structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-project-structure/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: from one file to a package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../07-databases/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Databases and persistence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7. Databases and persistence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-databases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Databases and persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-databases/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in a database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../08-fastapi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Backend APIs with FastAPI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8. Backend APIs with FastAPI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-fastapi/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web APIs with FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-fastapi/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a web API for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../09-testing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Testing and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    9. Testing and continuous integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-testing/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-testing/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: tests and CI for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../10-frontend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Frontend and API consumption
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    10. Frontend and API consumption
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-frontend/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend fundamentals and API consumption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-frontend/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a web page for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Containers and configuration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    11. Containers and configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Containers and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in containers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-start-a-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Start a branch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-settings-from-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Settings from environment variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-postgresql-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The PostgreSQL driver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-image-of-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The image of the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-whole-application-with-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The whole application with Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-data-in-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Data in PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-data-survives-a-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The data survives a restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-an-image-for-linuxamd64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. An image for linux/amd64
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commit-merge-and-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commit, merge and tag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint 4
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../12-cloud-registry/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. The cloud and container registries
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    12. The cloud and container registries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cloud-registry/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The cloud and container registries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cloud-registry/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the images of the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../13-cloud-deployment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Cloud deployment and secrets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    13. Cloud deployment and secrets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-cloud-deployment/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud deployment and secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-cloud-deployment/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-start-a-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Start a branch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-settings-from-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Settings from environment variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-postgresql-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The PostgreSQL driver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-image-of-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The image of the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-whole-application-with-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The whole application with Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-data-in-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Data in PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-data-survives-a-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The data survives a restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-an-image-for-linuxamd64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. An image for linux/amd64
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-commit-merge-and-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Commit, merge and tag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint 4
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-the-ledger-in-containers">Lab: the ledger in containers<a class="headerlink" href="#lab-the-ledger-in-containers" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">What you need first</p>
+<p>Your repository <code>smd-app</code> with the web page of <code>ledger</code> (see <a href="../../10-frontend/lab/">Lab: a web page for the ledger</a>) merged into <code>main</code>: the API with CORS for the page, the tests and the CI workflow, and the folder <code>frontend/</code> with <code>config.js</code>. Docker working on your computer: <code>docker run --rm hello-world</code> prints <code>Hello from Docker!</code> (see <a href="../../02-linux-shell/setup/#docker">Docker</a>). The concepts of <a href="../notes/">Containers and configuration</a>: images and containers, the Dockerfile and its layers, ports and volumes, Docker Compose, environment variables and <code>.env</code>.</p>
+</div>
+<p>In this lab <code>ledger</code> runs in <strong>containers</strong>: the API in an image of its own, PostgreSQL instead of the SQLite file, and nginx serving the page, all started with one command, <code>docker compose up</code>. First the code reads its settings, the database URL and the allowed origins, from <strong>environment variables</strong>, so that the same code runs on your laptop and in the containers. The files are on this page, except for three places marked <code>TODO</code>: the allowed origins in the settings, the layer of the dependencies in the Dockerfile, and the settings of the API in <code>compose.yaml</code>.</p>
+<p>At the end, you mark the commit you want graded with the tag <code>cp4</code>, and submit the link to that commit on Blackboard, in the assignment <strong>Checkpoint 4</strong>, which covers this lab and the web page.</p>
+<p>You need <strong>two terminals</strong> in this lab: one runs Docker Compose, which occupies it until you stop it, and the other is for <code>curl</code>, Git and the tests.</p>
+<h2 id="1-start-a-branch">1. Start a branch<a class="headerlink" href="#1-start-a-branch" title="Permanent link">&para;</a></h2>
+<p>In your repository, <code>~/smd/smd-app</code>, bring <code>main</code> up to date with GitHub, check that the working tree is clean, and create a branch called <code>feature/docker</code> for this lab.</p>
+<details class="info">
+<summary>My ledger has no web page yet</summary>
+<p>Copy the files of the tag <strong><code>ledger-frontend</code></strong> of <a href="https://github.com/ami232/ie-smd-ledger">github.com/ami232/ie-smd-ledger</a> into your repository (switch to the tag, <strong>Code → Download ZIP</strong>): <code>pyproject.toml</code>, <code>uv.lock</code>, and the folders <code>src/</code>, <code>tests/</code>, <code>.github/</code> and <code>frontend/</code>. Commit them on <code>main</code> with a message that says where they come from, push, and then start this step. Checkpoint 4 also checks your own web page, so finish it too if you can.</p>
+</details>
+<p>Stop any <code>fastapi dev</code> or <code>http.server</code> still running from another lab: the containers need the ports 8000 and 8080 free. Then check that Docker works.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>docker run</code> with the options <code>--rm</code> and the image <code>hello-world</code>. If it says <code>Cannot connect to the Docker daemon</code>, start Docker Desktop (macOS) or the service <code>docker</code> (Linux).</p>
+</details>
+<h2 id="2-settings-from-environment-variables">2. Settings from environment variables<a class="headerlink" href="#2-settings-from-environment-variables" title="Permanent link">&para;</a></h2>
+<p>The code has two values that change between your laptop and the containers: the database URL, in <code>db.py</code>, and the allowed origins, in <code>api.py</code>. They move to a new module that reads them from environment variables. Create <code>src/ledger/settings.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="sd">"""The settings of ledger, read from environment variables.</span>
+
+<span class="sd">Each setting has a default for development on your laptop, so that `uv run ledger`</span>
+<span class="sd">and `uv run fastapi dev` work without setting anything. Docker Compose and the</span>
+<span class="sd">cloud give the environment variables other values. Secrets, such as the</span>
+<span class="sd">password of the database, are never written here: they only come from the</span>
+<span class="sd">environment.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># Where the data is: a SQLite file by default, PostgreSQL in Docker Compose.</span>
+<span class="n">DATABASE_URL</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DATABASE_URL"</span><span class="p">,</span> <span class="s2">"sqlite:///ledger.db"</span><span class="p">)</span>
+
+<span class="c1"># TODO 1: the origins of the web pages that may call the API from a browser, as a</span>
+<span class="c1">#         list, read from the environment variable CORS_ORIGINS, where they are</span>
+<span class="c1">#         separated by commas. By default, the two origins of the page in</span>
+<span class="c1">#         development, http://localhost:5500 and http://127.0.0.1:5500.</span>
+<span class="n">CORS_ORIGINS</span> <span class="o">=</span> <span class="p">[]</span>
+</code></pre></div>
+<p>In <code>src/ledger/db.py</code>, delete the line <code>DATABASE_URL = "sqlite:///ledger.db"</code>, and import the settings instead, after the imports from <code>sqlalchemy</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ledger</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+</code></pre></div>
+<p>Then create the engine with the setting, and run the <code>PRAGMA</code> only on SQLite: PostgreSQL always checks foreign keys, and doesn't know <code>PRAGMA</code>. Replace the line <code>engine = ...</code> and the function <code>enable_foreign_keys</code> with:</p>
+<div class="highlight"><pre><span></span><code><span class="n">engine</span> <span class="o">=</span> <span class="n">create_engine</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">DATABASE_URL</span><span class="p">)</span>
+
+
+<span class="nd">@event</span><span class="o">.</span><span class="n">listens_for</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span> <span class="s2">"connect"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">enable_foreign_keys</span><span class="p">(</span><span class="n">dbapi_connection</span><span class="p">,</span> <span class="n">connection_record</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SQLite checks foreign keys only when asked to, once per connection.</span>
+<span class="sd">    PostgreSQL always checks them, and doesn't know PRAGMA."""</span>
+    <span class="k">if</span> <span class="n">engine</span><span class="o">.</span><span class="n">dialect</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"sqlite"</span><span class="p">:</span>
+        <span class="n">dbapi_connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"PRAGMA foreign_keys = ON"</span><span class="p">)</span>
+</code></pre></div>
+<p>In <code>src/ledger/api.py</code>, add <code>settings</code> to the line <code>from ledger import ...</code>, delete the list <code>CORS_ORIGINS = [...]</code> and its comment, and give the middleware the setting:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># The origins of the web pages that may call this API from a browser, from settings.py.</span>
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
+    <span class="n">CORSMiddleware</span><span class="p">,</span>
+    <span class="n">allow_origins</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">CORS_ORIGINS</span><span class="p">,</span>
+    <span class="n">allow_methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">,</span> <span class="s2">"DELETE"</span><span class="p">],</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"Content-Type"</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Run the tests.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>2 failed, 18 passed</code>: <code>test_cors_allows_the_frontend</code> and <code>test_cors_preflight_of_a_post</code>. The list of origins is empty, so the API allows no page at all: the tests of CORS found it.</p>
+</details>
+<p><strong>TODO 1, in <code>src/ledger/settings.py</code>:</strong> read <code>CORS_ORIGINS</code> from the environment, as the comment describes.</p>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>Follow <code>DATABASE_URL</code>: <code>os.environ.get</code> with the name of the variable and a default.</li>
+<li>An environment variable is a single text. Write the default in the same form, the two origins separated by a comma, and turn the text into a list with a method of <code>str</code>.</li>
+<li><code>"a,b".split(",")</code> is <code>["a", "b"]</code>.</li>
+</ul>
+</details>
+<p>Run the tests again, and then once more with the variable set to another origin, only for that command.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>NAME=value command</code> sets an environment variable for one command: <code>CORS_ORIGINS=https://example.com uv run pytest</code>.</p>
+</details>
+<details class="success">
+<summary>What you should see</summary>
+<p>Without the variable, all the tests pass. With it, the three CORS tests fail: the API now allows only <code>https://example.com</code>, so it refuses the page on port 5500 and allows the origin that <code>test_cors_ignores_other_origins</code> expects to be refused. The value really comes from the environment. Nothing else in the code changed, and <code>uv run fastapi dev</code> still uses <code>ledger.db</code>, as before.</p>
+</details>
+<h2 id="3-the-postgresql-driver">3. The PostgreSQL driver<a class="headerlink" href="#3-the-postgresql-driver" title="Permanent link">&para;</a></h2>
+<p>Add the package <code>psycopg[binary]</code> to the dependencies of your project: SQLAlchemy needs it to talk to PostgreSQL.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>uv add</code> with the package name between quotes, as for <code>fastapi[standard]</code>.</p>
+</details>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>psycopg[binary]</code> in the <code>dependencies</code> of <code>pyproject.toml</code>, and <code>psycopg</code> and <code>psycopg-binary</code> among the installed packages.</p>
+</details>
+<h2 id="4-the-image-of-the-api">4. The image of the API<a class="headerlink" href="#4-the-image-of-the-api" title="Permanent link">&para;</a></h2>
+<p>At the root of the repository, create a file called <code>Dockerfile</code> (no extension), with this content:</p>
+<div class="highlight"><pre><span></span><code><span class="c"># The image of the API: Python 3.14 and uv, the locked dependencies, the code of ledger.</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">ghcr.io/astral-sh/uv:0.12.9-python3.14-trixie-slim</span>
+
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+
+<span class="c"># Copy the packages from uv's cache instead of linking them, compile the code once,</span>
+<span class="c"># and print the logs as soon as they are written.</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">UV_LINK_MODE</span><span class="o">=</span>copy<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">UV_COMPILE_BYTECODE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">PYTHONUNBUFFERED</span><span class="o">=</span><span class="m">1</span>
+
+<span class="c"># TODO 2: the dependencies first, in a layer of their own, which is rebuilt only</span>
+<span class="c">#         when they change: copy pyproject.toml and uv.lock, and install the</span>
+<span class="c">#         locked dependencies, without the development ones and without the project.</span>
+
+<span class="c"># Then the code, which changes more often.</span>
+<span class="k">COPY</span><span class="w"> </span>README.md<span class="w"> </span>./
+<span class="k">COPY</span><span class="w"> </span>src/<span class="w"> </span>src/
+<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-dev
+
+<span class="c"># The programs of the virtual environment (fastapi, ledger) without `uv run`.</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+
+<span class="c"># Run as a user without privileges, not as root.</span>
+<span class="k">RUN</span><span class="w"> </span>useradd<span class="w"> </span>--system<span class="w"> </span>--no-create-home<span class="w"> </span>ledger
+<span class="k">USER</span><span class="w"> </span><span class="s">ledger</span>
+
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">8000</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"fastapi"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="s2">"src/ledger/api.py"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--port"</span><span class="p">,</span><span class="w"> </span><span class="s2">"8000"</span><span class="p">]</span>
+</code></pre></div>
+<p>And next to it, a file <code>.dockerignore</code>, with what must never be sent to Docker:</p>
+<div class="highlight"><pre><span></span><code># Not sent to Docker when it builds the image.
+.git/
+.github/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+.env
+tests/
+frontend/
+</code></pre></div>
+<p>If your <code>README.md</code> is not at the root of the repository, or <code>pyproject.toml</code> has no line <code>readme</code>, delete the line <code>COPY README.md ./</code>.</p>
+<p><strong>TODO 2, in <code>Dockerfile</code>:</strong> write the two instructions of the layer of the dependencies, as the comment describes.</p>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>One <code>COPY</code> with the two files, to the current folder of the image, <code>./</code>.</li>
+<li>One <code>RUN</code> with <code>uv sync</code> and three options: the lockfile as it is, no development dependencies, and not the project itself (<code>uv sync --help</code> lists them).</li>
+<li>The second <code>uv sync</code>, after the code is copied, is the model: it has two of the three options.</li>
+<li>See <a href="../notes/#layers-and-the-build-cache">Layers and the build cache</a>.</li>
+</ul>
+</details>
+<p>Build the image, and call it <code>ledger-api</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>ledger-api<span class="w"> </span>.
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>The first time, Docker pulls the base image and installs the dependencies, which takes a while. It ends with <code>naming to docker.io/library/ledger-api:latest</code> and no error. <code>docker image ls ledger-api</code> lists the image.</p>
+<p>If a step <code>uv sync</code> fails with <code>No `pyproject.toml` found</code>, the <code>COPY</code> of TODO 2 is missing, or comes after its <code>RUN</code>. If the second <code>uv sync</code> fails with an error about <code>README.md</code>, see the paragraph above TODO 2.</p>
+</details>
+<p>Change one line of the code, for example a word in the docstring of <code>reports.py</code>, and build the image again. Then undo the change.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p>A few seconds this time. The steps up to the <code>uv sync</code> of the dependencies say <code>CACHED</code>: Docker reused those layers, and only built again from <code>COPY src/ src/</code> on. That is what the order of TODO 2 is for.</p>
+</details>
+<p>Run a container from the image, with port 8000 published:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>ledger-api
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>The API starts, and stops at once with <code>sqlite3.OperationalError: unable to open database file</code>. Without <code>DATABASE_URL</code>, it uses the default, <code>ledger.db</code> in <code>/app</code>, and the user <code>ledger</code> can't create files there. The image needs its configuration.</p>
+</details>
+<p>Run it again, with a database URL in a folder where the user can write, given with the option <code>-e</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>-e<span class="w"> </span><span class="nv">DATABASE_URL</span><span class="o">=</span>sqlite:////tmp/ledger.db<span class="w"> </span>ledger-api
+</code></pre></div>
+<p>In your second terminal, ask the API for the accounts.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>[]</code>: the API in the container answers, on a new and empty database inside the container. Stop the container with <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>: the container is deleted (<code>--rm</code>), and that database with it.</p>
+</details>
+<h2 id="5-the-whole-application-with-docker-compose">5. The whole application with Docker Compose<a class="headerlink" href="#5-the-whole-application-with-docker-compose" title="Permanent link">&para;</a></h2>
+<p>At the root of the repository, create <code>compose.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># The whole application on your laptop: docker compose up --build</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">api</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<span class="w">    </span><span class="c1"># TODO 3: the settings of the API, as environment variables: DATABASE_URL,</span>
+<span class="w">    </span><span class="c1">#         for the database of the service db, with the password of the file</span>
+<span class="w">    </span><span class="c1">#         .env, and CORS_ORIGINS, the origin of the page served by web.</span>
+<span class="w">    </span><span class="c1">#         Then start the API only when the service db is healthy.</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"8000:8000"</span>
+
+<span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:18</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ledger</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_PASSWORD:?set it in the file .env}</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ledger</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"5432:5432"</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pgdata:/var/lib/postgresql</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">ledger</span><span class="nv"> </span><span class="s">-d</span><span class="nv"> </span><span class="s">ledger"</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2s</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+<span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15</span>
+
+<span class="w">  </span><span class="nt">web</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:1.29-alpine</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./frontend:/usr/share/nginx/html:ro</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"8080:80"</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api</span>
+
+<span class="nt">volumes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pgdata</span><span class="p">:</span>
+</code></pre></div>
+<p>Then the file of the variables, <code>.env.example</code>, which is committed:</p>
+<div class="highlight"><pre><span></span><code># Copy this file to .env and choose your own values. .env is never committed.
+POSTGRES_PASSWORD=change-me
+</code></pre></div>
+<p>Copy <code>.env.example</code> to <code>.env</code>, and in <code>.env</code>, choose a password of your own. Check that <code>.env</code> is in <code>.gitignore</code> (add it if it isn't), and that Git doesn't list it as a new file.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>cp</code>, then edit <code>.env</code> in VS Code. <code>git status</code> lists the new files: <code>.env.example</code> must be there, <code>.env</code> must not.</p>
+</details>
+<p><strong>TODO 3, in <code>compose.yaml</code>:</strong> complete the service <code>api</code>, as the comment describes.</p>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>The key <code>environment</code>, as in the service <code>db</code>, with two variables.</li>
+<li>A PostgreSQL URL has the form <code>postgresql://user:password@host:port/database</code>. The user and the database are those of the service <code>db</code>; the host is the name of the service, not <code>localhost</code> (see <a href="../notes/#services-find-each-other-by-name">Services find each other by name</a>).</li>
+<li><code>${POSTGRES_PASSWORD}</code> inside a value is replaced with the value of <code>.env</code>.</li>
+<li>The page is served by <code>web</code> at <code>http://localhost:8080</code>: that is the origin.</li>
+<li><code>depends_on</code>, with the name of the service and <code>condition: service_healthy</code> (see <a href="../notes/#start-up-order-depends_on-and-the-health-check">Start-up order</a>).</li>
+</ul>
+</details>
+<p>Start everything, in your first terminal:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>Compose builds the image of <code>api</code> (with the layers in the cache, in seconds), pulls <code>postgres</code> and <code>nginx</code> the first time, and starts <code>db</code> first. After <code>db</code> is <code>Healthy</code>, it starts <code>api</code> and <code>web</code>, and prints their logs, each line with the name of its service: <code>db-1  | ... database system is ready to accept connections</code>, <code>api-1  | ... Application startup complete.</code> Leave it running.</p>
+<p>If <code>api</code> stops with <code>unable to open database file</code>, its <code>DATABASE_URL</code> is not set; with <code>Connection refused</code>, the URL says <code>localhost</code> instead of <code>db</code>; with <code>password authentication failed</code>, see <a href="../notes/#common-mistakes">Common mistakes</a>.</p>
+</details>
+<p>In the second terminal, list the services with their state.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>docker compose ps</code>.</p>
+</details>
+<details class="success">
+<summary>What you should see</summary>
+<p>The three services, <code>api</code>, <code>db</code> and <code>web</code>, <code>Up</code>, <code>db</code> with <code>(healthy)</code>, and the ports <code>8000</code>, <code>5432</code> and <code>8080</code>.</p>
+</details>
+<h2 id="6-data-in-postgresql">6. Data in PostgreSQL<a class="headerlink" href="#6-data-in-postgresql" title="Permanent link">&para;</a></h2>
+<p>Ask the API for the accounts.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>[]</code>: the API is connected to PostgreSQL, where <code>create_tables()</code> created the tables when it started, empty.</p>
+</details>
+<p>Load the CSV file into this database with the command line of your laptop. <code>db</code> publishes its port 5432 on your computer, so the same <code>ledger import</code> works with another database URL, given as an environment variable for one command (write your own password from <code>.env</code> instead of <code>&lt;password&gt;</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="nv">DATABASE_URL</span><span class="o">=</span>postgresql://ledger:&lt;password&gt;@localhost:5432/ledger<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>ledger<span class="w"> </span>import
+</code></pre></div>
+<p>Here the host is <code>localhost</code>: the command runs on your laptop, outside the containers.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>Imported 56 transactions from data/transactions.csv</code>. No <code>ledger.db</code> was created: the data went to PostgreSQL. Ask the API for the accounts again: the balances <code>3349.10</code> and <code>906.00</code>.</p>
+</details>
+<p>Open <code>http://localhost:8080</code> in your browser.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p>The page of <code>ledger</code>, served by nginx, with the balances and the 56 transactions. Record a lunch of <code>-12.50</code> in <code>checking</code> with the form: the balance of <code>checking</code> becomes <code>3336.60</code>. If the browser's console shows a CORS error, the value of <code>CORS_ORIGINS</code> in <code>compose.yaml</code> is not exactly <code>http://localhost:8080</code>.</p>
+</details>
+<p>Look at the amounts as PostgreSQL stores them, with <code>psql</code>, the client of PostgreSQL inside the container of <code>db</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>ledger<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT id, amount FROM transactions ORDER BY id DESC LIMIT 2"</span>
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>The lunch, <code>57</code>, with <code>-1250</code>, and the transaction <code>56</code> with <code>240</code>: whole numbers of cents, as in SQLite. The <code>Money</code> type did the same conversion on the new database.</p>
+</details>
+<h2 id="7-the-data-survives-a-restart">7. The data survives a restart<a class="headerlink" href="#7-the-data-survives-a-restart" title="Permanent link">&para;</a></h2>
+<p>Stop the application and delete its containers with <code>docker compose down</code>, then start it again, this time in the background.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>docker compose up</code> with the option <code>-d</code>. In your first terminal, if Compose is still running, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> stops it first.</p>
+</details>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>down</code> removes the three containers and the network, but not the volume <code>pgdata</code>. After <code>up -d</code>, the page and the API show the same balances as before, <code>3336.60</code> in <code>checking</code>, lunch included: the database is in the volume, not in the container.</p>
+</details>
+<p>Ask the command line inside the container of the API for the balances.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>docker compose exec</code>, the name of the service, and the command <code>ledger balance</code>. In the image, <code>ledger</code> is on the path: no <code>uv run</code>.</p>
+</details>
+<details class="success">
+<summary>What you should see</summary>
+<p>The same balances: the command line in the container uses the same <code>DATABASE_URL</code> as the API. Leave the application running for the next step, or stop it with <code>docker compose down</code> (without <code>-v</code>).</p>
+</details>
+<h2 id="8-an-image-for-linuxamd64">8. An image for <code>linux/amd64</code><a class="headerlink" href="#8-an-image-for-linuxamd64" title="Permanent link">&para;</a></h2>
+<p>Cloud servers usually run on <code>amd64</code> processors. Build the image of the API for that platform:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>build<span class="w"> </span>--platform<span class="w"> </span>linux/amd64<span class="w"> </span>-t<span class="w"> </span>ledger-api:amd64<span class="w"> </span>.
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>On an Apple Silicon Mac, Docker builds the image under emulation, several times slower than a normal build, with no change to the Dockerfile. On an <code>amd64</code> laptop or virtual machine, it takes as long as a normal build. It ends without errors, and <code>docker image ls ledger-api</code> lists the two tags, <code>latest</code> and <code>amd64</code>.</p>
+</details>
+<h2 id="9-commit-merge-and-tag">9. Commit, merge and tag<a class="headerlink" href="#9-commit-merge-and-tag" title="Permanent link">&para;</a></h2>
+<p>Check that the tests and Ruff still pass, that no <code>TODO</code> is left in <code>src</code>, <code>Dockerfile</code> and <code>compose.yaml</code>, and that <code>.env</code> and <code>ledger.db</code> are not going to be committed.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>uv run pytest</code>, <code>uv run ruff check</code> and <code>uv run ruff format --check</code>; <code>grep -rn "TODO"</code> with the files and folders; <code>git status</code>.</p>
+</details>
+<p>In the <code>README.md</code> of your repository, add a short section on how to run the application with Docker: copy <code>.env.example</code> to <code>.env</code> and choose a password, <code>docker compose up --build</code>, the addresses of the page and of the API, and how to load the CSV file.</p>
+<p>Commit your work on <code>feature/docker</code> and push the branch. The commit has <code>settings.py</code>, the changes to <code>db.py</code> and <code>api.py</code>, <code>pyproject.toml</code>, <code>uv.lock</code>, <code>Dockerfile</code>, <code>.dockerignore</code>, <code>compose.yaml</code>, <code>.env.example</code> and <code>README.md</code>.</p>
+<p>On GitHub, open a pull request from <code>feature/docker</code> to <code>main</code>. In the description, say which services <code>compose.yaml</code> starts, which settings come from environment variables, and where the data is kept. Wait for the CI check to turn green: CI runs the tests, which still use SQLite in memory, so it needs no Docker. Merge it with <strong>Create a merge commit</strong>, then bring your local <code>main</code> up to date and delete the branch.</p>
+<p>Mark the last commit of <code>main</code>, the merge of this pull request, with the tag <code>cp4</code>, and push the tag. Then submit the link to that commit on Blackboard, in the assignment <strong>Checkpoint 4</strong>.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p>The same steps as for the tag <code>cp3</code>: create the tag on the commit, then push it to GitHub by its name. The link to the commit is on the page <code>https://github.com/&lt;your-username&gt;/smd-app/tags</code>. If you change something afterwards, move the tag to the new commit and submit the new link.</p>
+</details>
+<p>When you have finished, stop the application with <code>docker compose down</code>. The volume keeps your data for the next time; <code>docker compose down -v</code> would delete it.</p>
+<h2 id="checkpoint-4">Checkpoint 4<a class="headerlink" href="#checkpoint-4" title="Permanent link">&para;</a></h2>
+<p>Checkpoint 4 covers the web page and the containers. What is checked is the commit tagged <code>cp4</code>:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Web page</strong>: everything listed in <a href="../../10-frontend/lab/#what-checkpoint-4-checks-from-this-lab">What checkpoint 4 checks from this lab</a>, in the frontend lab: <code>frontend/</code> with the API's address only in <code>config.js</code>, the balances, the form and the API's errors (its three TODOs), <code>textContent</code>, and the CORS tests;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Settings</strong>: <code>src/ledger/settings.py</code> with <code>DATABASE_URL</code> and <code>CORS_ORIGINS</code> read from environment variables, with the defaults for development (TODO 1); <code>db.py</code> and <code>api.py</code> using them, with no URL and no list of origins left in the code; the <code>PRAGMA</code> only on SQLite;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Image</strong>: a <code>Dockerfile</code> with a fixed base image, the layer of the dependencies before the code (TODO 2), <code>--no-dev</code>, a user that isn't <code>root</code> and <code>fastapi run</code>; a <code>.dockerignore</code> with at least <code>.venv</code>, <code>.env</code> and <code>*.db</code>; the image builds for <code>linux/amd64</code> too;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Compose</strong>: <code>compose.yaml</code> with the services <code>api</code>, <code>db</code> (PostgreSQL with a health check and a named volume) and <code>web</code> (nginx serving <code>frontend/</code>); <code>api</code> with its settings from the environment and starting when <code>db</code> is healthy (TODO 3); <code>docker compose up --build</code> from a clean clone, after copying <code>.env.example</code> to <code>.env</code>, starts everything, and the data survives <code>docker compose down</code> and <code>up</code>;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Secrets</strong>: <code>.env.example</code> committed, <code>.env</code> not committed and in <code>.gitignore</code>, and no password in any committed file;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>psycopg[binary]</code> in the dependencies, <code>uv run pytest</code> and <code>uv run ruff check</code> passing, and no <code>TODO</code> left;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> a section in the <code>README.md</code> on how to run the application with Docker;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> the merged pull requests from <code>feature/frontend</code> and <code>feature/docker</code>, each with a description and a green check, merged with a merge commit;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> the tag <code>cp4</code> pushed to GitHub, and the link to its commit submitted on Blackboard.</li>
+</ul>
+<p><a class="md-button" href="../notes/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Previous: Containers and configuration</a> <a class="md-button md-button--primary" href="../">Back to the session <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg></span></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../notes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Containers and configuration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Containers and configuration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../12-cloud-registry/" class="md-footer__link md-footer__link--next" aria-label="Next: The cloud and container registries">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                The cloud and container registries
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../assets/katex.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

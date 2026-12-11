@@ -1,0 +1,2698 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Material docente — estadística, machine learning y desarrollo de software">
+      
+      
+      
+        <link rel="canonical" href="https://alberpro.com/ie-smd/topics/13-cloud-deployment/lab/">
+      
+      
+        <link rel="prev" href="../notes/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Lab: the ledger in Azure - IE · Software Management & Development</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-the-ledger-in-azure" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="IE · Software Management &amp; Development" class="md-header__button md-logo" aria-label="IE · Software Management & Development" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IE · Software Management & Development
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab: the ledger in Azure
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="IE · Software Management &amp; Development" class="md-nav__button md-logo" aria-label="IE · Software Management & Development" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IE · Software Management & Development
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Management &amp; Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-dev-environments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Development environments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Development environments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: know your machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/machine_card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-linux-shell/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Linux and the shell
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Linux and the shell
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The shell and the system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting up the course environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a ledger in the shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-python-uv/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Python projects with uv
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Python projects with uv
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-python-uv/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python projects and environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-python-uv/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger becomes a Python project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04-dependencies-tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Dependencies and developer tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Dependencies and developer tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-dependencies-tools/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies and the lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-dependencies-tools/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: writing and checking the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-git-collaboration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Git and collaboration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5. Git and collaboration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-git-collaboration/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version control with Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-git-collaboration/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: your app's repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../06-project-structure/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Software design and project structure
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. Software design and project structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-project-structure/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software design and project structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-project-structure/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: from one file to a package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../07-databases/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Databases and persistence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7. Databases and persistence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-databases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Databases and persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-databases/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in a database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../08-fastapi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Backend APIs with FastAPI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8. Backend APIs with FastAPI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-fastapi/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web APIs with FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-fastapi/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a web API for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../09-testing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Testing and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    9. Testing and continuous integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-testing/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-testing/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: tests and CI for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../10-frontend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Frontend and API consumption
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    10. Frontend and API consumption
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-frontend/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend fundamentals and API consumption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-frontend/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a web page for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../11-docker/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Containers and configuration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    11. Containers and configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-docker/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Containers and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-docker/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../12-cloud-registry/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. The cloud and container registries
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    12. The cloud and container registries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cloud-registry/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The cloud and container registries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cloud-registry/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the images of the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Cloud deployment and secrets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    13. Cloud deployment and secrets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud deployment and secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-an-identity-for-github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. An identity for GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-settings-of-the-workflow-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The settings of the workflow on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-workflow-builds-and-pushes-the-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The workflow builds and pushes the images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-where-the-apps-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Where the apps run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-api-in-the-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The API in the cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-web-page-in-the-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The web page in the cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-every-merge-deploys-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Every merge deploys itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-the-readme-and-the-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. The README and the cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-an-identity-for-github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. An identity for GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-settings-of-the-workflow-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The settings of the workflow on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-workflow-builds-and-pushes-the-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The workflow builds and pushes the images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-where-the-apps-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Where the apps run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-api-in-the-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The API in the cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-web-page-in-the-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The web page in the cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-every-merge-deploys-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Every merge deploys itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-the-readme-and-the-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. The README and the cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-the-ledger-in-azure">Lab: the ledger in Azure<a class="headerlink" href="#lab-the-ledger-in-azure" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">What you need first</p>
+<p>The images of <code>ledger</code> in your registry, and the web page as an image that writes its <code>config.js</code> when it starts, merged into <code>main</code> (see <a href="../../12-cloud-registry/lab/">Lab: the images of the ledger in Azure</a>). Your settings in <code>~/smd/azure.sh</code> (<code>LOCATION</code>, <code>RG</code>, <code>ACR</code>, <code>GH_REPO</code>), the GitHub CLI signed in, and the concepts of <a href="../notes/">Cloud deployment and secrets</a>: tags with the commit, the workflow jobs, managed identities and federated credentials, Container Apps, the managed database and secrets.</p>
+</div>
+<p>In this lab <code>ledger</code> goes live. GitHub Actions builds the two images on every push to <code>main</code> and pushes them to your registry, signed in to Azure without a password. Azure runs them as two Container Apps, with the data in a serverless Azure SQL database and its password as a secret. At the end, a third job of the workflow deploys every merged pull request by itself.</p>
+<div class="admonition warning">
+<p class="admonition-title">Type the commands one block at a time</p>
+<p>Every command in this lab creates or changes something in your subscription. Run them one block at a time, read the answer, and check the "What you should see" box before the next block. Load your settings first in every new terminal: <code>source ~/smd/azure.sh</code>.</p>
+</div>
+<h2 id="1-the-database">1. The database<a class="headerlink" href="#1-the-database" title="Permanent link">&para;</a></h2>
+<p><code>ledger</code> keeps its data in <strong>Azure SQL Database</strong>, in the tier <strong>serverless</strong>: it pauses when nobody uses it, and each subscription can have up to ten of them free every month. A database lives in a <strong>server</strong>, a name and a sign-in for its databases. Add two lines to <code>~/smd/azure.sh</code>: the name of the server, which must be unique in all of Azure, and the file where its password lives:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">SQL_SERVER</span><span class="o">=</span>ledger-sql-&lt;your<span class="w"> </span>GitHub<span class="w"> </span>username,<span class="w"> </span><span class="k">in</span><span class="w"> </span>lowercase&gt;
+<span class="nv">DB_PASSWORD_FILE</span><span class="o">=</span>~/smd/db-password
+</code></pre></div>
+<p>Generate a password into that file, readable only by you, and load both. Azure SQL asks for capitals, lowercase letters, digits and a symbol, and refuses a password that contains the user name (<code>ledger</code>); this one meets both rules:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>~/smd/azure.sh
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Db-</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">12</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$DB_PASSWORD_FILE</span><span class="s2">"</span>
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DB_PASSWORD_FILE</span><span class="s2">"</span>
+</code></pre></div>
+<p>Switch on the service of Azure SQL in your subscription, then create the server and allow connections from Azure services (the rule from <code>0.0.0.0</code> to <code>0.0.0.0</code>):</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>provider<span class="w"> </span>register<span class="w"> </span>--namespace<span class="w"> </span>Microsoft.Sql<span class="w"> </span>--wait
+az<span class="w"> </span>sql<span class="w"> </span>server<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span><span class="s2">"</span><span class="nv">$SQL_SERVER</span><span class="s2">"</span><span class="w"> </span>--location<span class="w"> </span><span class="s2">"</span><span class="nv">$LOCATION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-user<span class="w"> </span>ledger<span class="w"> </span>--admin-password<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$DB_PASSWORD_FILE</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>--output<span class="w"> </span>none
+az<span class="w"> </span>sql<span class="w"> </span>server<span class="w"> </span>firewall-rule<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--server<span class="w"> </span><span class="s2">"</span><span class="nv">$SQL_SERVER</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>allow-azure<span class="w"> </span>--start-ip-address<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--end-ip-address<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--output<span class="w"> </span>none
+</code></pre></div>
+<p>Create the database <code>ledger</code> in it: serverless, inside the free monthly amount, and paused after an hour without connections:</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>sql<span class="w"> </span>db<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--server<span class="w"> </span><span class="s2">"</span><span class="nv">$SQL_SERVER</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--edition<span class="w"> </span>GeneralPurpose<span class="w"> </span>--family<span class="w"> </span>Gen5<span class="w"> </span>--capacity<span class="w"> </span><span class="m">2</span><span class="w"> </span>--compute-model<span class="w"> </span>Serverless<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--use-free-limit<span class="w"> </span>--free-limit-exhaustion-behavior<span class="w"> </span>AutoPause<span class="w"> </span>--auto-pause-delay<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"{name:name, tier:currentSku.name, status:status, free:useFreeLimit}"</span><span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>The server takes a minute or two, the database about one. The last command prints <code>ledger</code>, <code>GP_S_Gen5</code> (<em>S</em> for serverless), <code>Online</code> and <code>True</code>. If you get <code>RequestDisallowedByAzure</code> or a message that the region doesn't accept new servers, create the server in another region of your list (<code>--location</code>; keep <code>LOCATION</code> for the rest). If the free amount is refused because the subscription already has ten free databases, leave out the two <code>--free-limit</code> options: a serverless database that pauses costs little.</p>
+</details>
+<h2 id="2-an-identity-for-github-actions">2. An identity for GitHub Actions<a class="headerlink" href="#2-an-identity-for-github-actions" title="Permanent link">&para;</a></h2>
+<p>The workflow signs in to Azure as a managed identity of its own, which may only be used by your repository's branch <code>main</code>. Create the identity in your resource group, and keep its two identifiers in variables:</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>identity<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger-github<span class="w"> </span>--output<span class="w"> </span>none
+<span class="nv">CLIENT_ID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>identity<span class="w"> </span>show<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger-github<span class="w"> </span>--query<span class="w"> </span>clientId<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nv">PRINCIPAL_ID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>identity<span class="w"> </span>show<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger-github<span class="w"> </span>--query<span class="w"> </span>principalId<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CLIENT_ID</span><span class="s2"> </span><span class="nv">$PRINCIPAL_ID</span><span class="s2">"</span>
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>Two identifiers of the form <code>1fb3b778-aa4c-…</code>. The client ID is what GitHub uses to name the identity; the principal ID is what roles are given to.</p>
+</details>
+<p>Give it the role <strong>Contributor</strong> on your resource group, and nothing else:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">RG_ID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>group<span class="w"> </span>show<span class="w"> </span>--name<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>create<span class="w"> </span>--assignee-object-id<span class="w"> </span><span class="s2">"</span><span class="nv">$PRINCIPAL_ID</span><span class="s2">"</span><span class="w"> </span>--assignee-principal-type<span class="w"> </span>ServicePrincipal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role<span class="w"> </span>Contributor<span class="w"> </span>--scope<span class="w"> </span><span class="s2">"</span><span class="nv">$RG_ID</span><span class="s2">"</span><span class="w"> </span>--output<span class="w"> </span>none
+</code></pre></div>
+<p>Now the <strong>federated credentials</strong>: who may sign in as this identity. GitHub writes the repository in its token either by name or by numeric identifiers (see <a href="../notes/#how-github-signs-in-to-azure-without-a-password">How GitHub signs in to Azure</a>), so register both subjects, for the branch <code>main</code> of your repository:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">SUBJECT_NAMES</span><span class="o">=</span><span class="s2">"repo:</span><span class="si">${</span><span class="nv">GH_REPO</span><span class="si">}</span><span class="s2">:ref:refs/heads/main"</span>
+<span class="nv">SUBJECT_IDS</span><span class="o">=</span><span class="k">$(</span>gh<span class="w"> </span>api<span class="w"> </span><span class="s2">"repos/</span><span class="si">${</span><span class="nv">GH_REPO</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--jq<span class="w"> </span><span class="s1">'"repo:\(.owner.login)@\(.owner.id)/\(.name)@\(.id):ref:refs/heads/main"'</span><span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SUBJECT_NAMES</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SUBJECT_IDS</span><span class="s2">"</span>
+az<span class="w"> </span>identity<span class="w"> </span>federated-credential<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--identity-name<span class="w"> </span>ledger-github<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>github-main-names<span class="w"> </span>--subject<span class="w"> </span><span class="s2">"</span><span class="nv">$SUBJECT_NAMES</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--issuer<span class="w"> </span>https://token.actions.githubusercontent.com<span class="w"> </span>--audiences<span class="w"> </span>api://AzureADTokenExchange<span class="w"> </span>--output<span class="w"> </span>none
+az<span class="w"> </span>identity<span class="w"> </span>federated-credential<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--identity-name<span class="w"> </span>ledger-github<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>github-main-ids<span class="w"> </span>--subject<span class="w"> </span><span class="s2">"</span><span class="nv">$SUBJECT_IDS</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--issuer<span class="w"> </span>https://token.actions.githubusercontent.com<span class="w"> </span>--audiences<span class="w"> </span>api://AzureADTokenExchange<span class="w"> </span>--output<span class="w"> </span>none
+az<span class="w"> </span>identity<span class="w"> </span>federated-credential<span class="w"> </span>list<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--identity-name<span class="w"> </span>ledger-github<span class="w"> </span>--query<span class="w"> </span><span class="s2">"[].subject"</span><span class="w"> </span>--output<span class="w"> </span>tsv
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>The two subjects, for example <code>repo:jsmith/smd-app:ref:refs/heads/main</code> and <code>repo:jsmith@1234567/smd-app@890123456:ref:refs/heads/main</code>, printed by the <code>echo</code> lines and listed again at the end. If the second <code>echo</code> prints nothing, <code>gh</code> is not signed in or <code>GH_REPO</code> is wrong: check <code>gh auth status</code> and <code>~/smd/azure.sh</code>.</p>
+</details>
+<h2 id="3-the-settings-of-the-workflow-on-github">3. The settings of the workflow on GitHub<a class="headerlink" href="#3-the-settings-of-the-workflow-on-github" title="Permanent link">&para;</a></h2>
+<p>The workflow needs five values: the three identifiers for <code>azure/login</code>, as <strong>secrets</strong>, and the names of the registry and of the resource group, as <strong>variables</strong>. Set them from the terminal with the GitHub CLI:</p>
+<div class="highlight"><pre><span></span><code>gh<span class="w"> </span>secret<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AZURE_CLIENT_ID<span class="w"> </span>--repo<span class="w"> </span><span class="s2">"</span><span class="nv">$GH_REPO</span><span class="s2">"</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">"</span><span class="nv">$CLIENT_ID</span><span class="s2">"</span>
+gh<span class="w"> </span>secret<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AZURE_TENANT_ID<span class="w"> </span>--repo<span class="w"> </span><span class="s2">"</span><span class="nv">$GH_REPO</span><span class="s2">"</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>tenantId<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span><span class="s2">"</span>
+gh<span class="w"> </span>secret<span class="w"> </span><span class="nb">set</span><span class="w"> </span>AZURE_SUBSCRIPTION_ID<span class="w"> </span>--repo<span class="w"> </span><span class="s2">"</span><span class="nv">$GH_REPO</span><span class="s2">"</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>az<span class="w"> </span>account<span class="w"> </span>show<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span><span class="s2">"</span>
+gh<span class="w"> </span>variable<span class="w"> </span><span class="nb">set</span><span class="w"> </span>ACR_NAME<span class="w"> </span>--repo<span class="w"> </span><span class="s2">"</span><span class="nv">$GH_REPO</span><span class="s2">"</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR</span><span class="s2">"</span>
+gh<span class="w"> </span>variable<span class="w"> </span><span class="nb">set</span><span class="w"> </span>RESOURCE_GROUP<span class="w"> </span>--repo<span class="w"> </span><span class="s2">"</span><span class="nv">$GH_REPO</span><span class="s2">"</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span>
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>gh secret list --repo "$GH_REPO"</code> lists the three secrets, without their values, and <code>gh variable list --repo "$GH_REPO"</code> lists <code>ACR_NAME</code> and <code>RESOURCE_GROUP</code>. On GitHub: your repository → <strong>Settings</strong> → <strong>Secrets and variables</strong> → <strong>Actions</strong>.</p>
+</details>
+<h2 id="4-the-workflow-builds-and-pushes-the-images">4. The workflow builds and pushes the images<a class="headerlink" href="#4-the-workflow-builds-and-pushes-the-images" title="Permanent link">&para;</a></h2>
+<p>In <code>.github/workflows/ci.yml</code>, add a second job after <code>checks</code>, at the same indentation as <code>checks</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="c1"># Builds the two images and pushes them to the registry, only on main and only if</span>
+<span class="w">  </span><span class="c1"># the checks passed. Each image is tagged with the commit it was built from.</span>
+<span class="w">  </span><span class="nt">images</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">checks</span>
+<span class="w">    </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">github.event_name == 'push' &amp;&amp; github.ref == 'refs/heads/main'</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">permissions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span>
+<span class="w">      </span><span class="nt">id-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span><span class="w"> </span><span class="c1"># lets the job ask GitHub for the token that azure/login exchanges with Azure</span>
+<span class="w">    </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">REGISTRY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ vars.ACR_NAME }}.azurecr.io</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v7</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sign in to Azure as the identity of the workflow</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure/login@v3</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">client-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.AZURE_CLIENT_ID }}</span>
+<span class="w">          </span><span class="nt">tenant-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.AZURE_TENANT_ID }}</span>
+<span class="w">          </span><span class="nt">subscription-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.AZURE_SUBSCRIPTION_ID }}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sign in to the registry</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">az acr login --name ${{ vars.ACR_NAME }}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Build and push the image of the API</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">docker build -t $REGISTRY/ledger-api:$GITHUB_SHA .</span>
+<span class="w">          </span><span class="no">docker push $REGISTRY/ledger-api:$GITHUB_SHA</span>
+<span class="w">      </span><span class="c1"># TODO: a last step, "Build and push the image of the web page", that builds the</span>
+<span class="w">      </span><span class="c1">#       image of frontend/ as ledger-web, tagged with the commit, and pushes it.</span>
+</code></pre></div>
+<p><strong>TODO, in <code>.github/workflows/ci.yml</code>:</strong> write the last step, as the comment describes.</p>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>Copy the step of the API, and change its name, the repository (<code>ledger-web</code>) and the folder Docker builds from.</li>
+<li>The last argument of <code>docker build</code> is the folder of the build: <code>.</code> for the API, <code>frontend</code> for the page, where its <code>Dockerfile</code> is.</li>
+</ul>
+</details>
+<p>In Azure, the API connects to SQL Server instead of PostgreSQL, and SQLAlchemy needs the driver for it in the image. On the same branch, add it to your project:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>pymssql
+</code></pre></div>
+<p><code>psycopg</code> stays: Compose still runs PostgreSQL on your laptop. The code doesn't change, because SQLAlchemy chooses the driver from the start of <code>DATABASE_URL</code>: <code>postgresql://</code> in Compose, <code>mssql+pymssql://</code> in Azure.</p>
+<p>Work on a branch <code>feature/images</code> from an up-to-date <code>main</code>. Commit <code>.github/workflows/ci.yml</code>, <code>pyproject.toml</code> and <code>uv.lock</code>, push the branch and open a pull request to <code>main</code>.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p>In the pull request, the check <code>checks</code> runs and turns green. The job <code>images</code> doesn't appear, or appears as skipped: it only runs on pushes to <code>main</code>. Images are only built from code that has been reviewed and merged.</p>
+</details>
+<p>In the description of the pull request, say when the new job runs, and how it signs in to Azure. Merge it with <strong>Create a merge commit</strong>, bring your local <code>main</code> up to date and delete the branch. Then follow the run of the workflow on <code>main</code>, in the <strong>Actions</strong> tab or from the terminal.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>gh run watch</code> follows the latest run, job by job.</p>
+</details>
+<details class="success">
+<summary>What you should see</summary>
+<p>The job <code>checks</code>, then <code>images</code>: signing in to Azure, <code>Login Succeeded</code> for the registry, and the two builds and pushes, which take a minute or two. Then list the tags of the two repositories of your registry:</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>acr<span class="w"> </span>repository<span class="w"> </span>show-tags<span class="w"> </span>--name<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR</span><span class="s2">"</span><span class="w"> </span>--repository<span class="w"> </span>ledger-web<span class="w"> </span>--output<span class="w"> </span>table
+</code></pre></div>
+<p><code>ledger-api</code> has <code>manual</code> and the hash of the merge commit; <code>ledger-web</code> has the hash. It is the same hash as the last commit of <code>main</code> (<code>git log -1 --format=%H</code>).</p>
+<p>If <code>azure/login</code> fails with <code>No matching federated identity record found for presented assertion subject '…'</code>, compare the subject in the message with your federated credentials (step 2), and add one with exactly that subject. If a push fails with <code>unauthorized</code> or <code>AuthorizationFailed</code>, the role of step 2 may not be active yet: wait five minutes and use <strong>Re-run failed jobs</strong>.</p>
+</details>
+<h2 id="5-where-the-apps-run">5. Where the apps run<a class="headerlink" href="#5-where-the-apps-run" title="Permanent link">&para;</a></h2>
+<p>Create the <strong>environment</strong> of the two Container Apps, and the identity they use to pull images, with the role <code>AcrPull</code> on your registry and nothing else:</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>containerapp<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>ledger-env<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--location<span class="w"> </span><span class="s2">"</span><span class="nv">$LOCATION</span><span class="s2">"</span><span class="w"> </span>--output<span class="w"> </span>none
+az<span class="w"> </span>identity<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger-apps<span class="w"> </span>--output<span class="w"> </span>none
+<span class="nv">APPS_ID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>identity<span class="w"> </span>show<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger-apps<span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nv">APPS_PRINCIPAL_ID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>identity<span class="w"> </span>show<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--name<span class="w"> </span>ledger-apps<span class="w"> </span>--query<span class="w"> </span>principalId<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nv">ACR_ID</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>acr<span class="w"> </span>show<span class="w"> </span>--name<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR</span><span class="s2">"</span><span class="w"> </span>--query<span class="w"> </span>id<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+az<span class="w"> </span>role<span class="w"> </span>assignment<span class="w"> </span>create<span class="w"> </span>--assignee-object-id<span class="w"> </span><span class="s2">"</span><span class="nv">$APPS_PRINCIPAL_ID</span><span class="s2">"</span><span class="w"> </span>--assignee-principal-type<span class="w"> </span>ServicePrincipal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--role<span class="w"> </span>AcrPull<span class="w"> </span>--scope<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR_ID</span><span class="s2">"</span><span class="w"> </span>--output<span class="w"> </span>none
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>The environment takes a minute or two. In the portal, <code>rg-ledger</code> now has the registry, the two identities, the SQL server and its database, the environment and a <strong>Log Analytics workspace</strong>, where the environment keeps the logs of the apps.</p>
+</details>
+<h2 id="6-the-api-in-the-cloud">6. The API in the cloud<a class="headerlink" href="#6-the-api-in-the-cloud" title="Permanent link">&para;</a></h2>
+<p>Read the tag of the latest image the workflow pushed, and build the database URL from the password file, without printing it:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">TAG</span><span class="o">=</span><span class="k">$(</span>az<span class="w"> </span>acr<span class="w"> </span>repository<span class="w"> </span>show-tags<span class="w"> </span>--name<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR</span><span class="s2">"</span><span class="w"> </span>--repository<span class="w"> </span>ledger-api<span class="w"> </span>--orderby<span class="w"> </span>time_desc<span class="w"> </span>--top<span class="w"> </span><span class="m">1</span><span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TAG</span><span class="s2">"</span>
+<span class="nv">DATABASE_URL</span><span class="o">=</span><span class="s2">"mssql+pymssql://ledger:</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$DB_PASSWORD_FILE</span><span class="s2">"</span><span class="k">)</span><span class="s2">@</span><span class="nv">$SQL_SERVER</span><span class="s2">.database.windows.net/ledger"</span>
+</code></pre></div>
+<p>Create the Container App of the API: its image, the identity that pulls it, a public address on port 8000, zero replicas when idle, and the database URL as a secret:</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>containerapp<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>ledger-api<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--environment<span class="w"> </span>ledger-env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--image<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR</span><span class="s2">.azurecr.io/ledger-api:</span><span class="nv">$TAG</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--registry-server<span class="w"> </span><span class="s2">"</span><span class="nv">$ACR</span><span class="s2">.azurecr.io"</span><span class="w"> </span>--registry-identity<span class="w"> </span><span class="s2">"</span><span class="nv">$APPS_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ingress<span class="w"> </span>external<span class="w"> </span>--target-port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--min-replicas<span class="w"> </span><span class="m">0</span><span class="w"> </span>--max-replicas<span class="w"> </span><span class="m">1</span><span class="w"> </span>--cpu<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--memory<span class="w"> </span><span class="m">0</span>.5Gi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--secrets<span class="w"> </span>database-url<span class="o">=</span><span class="s2">"</span><span class="nv">$DATABASE_URL</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-vars<span class="w"> </span><span class="nv">DATABASE_URL</span><span class="o">=</span>secretref:database-url<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>none
+<span class="nv">API_URL</span><span class="o">=</span>https://<span class="k">$(</span>az<span class="w"> </span>containerapp<span class="w"> </span>show<span class="w"> </span>--name<span class="w"> </span>ledger-api<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--query<span class="w"> </span>properties.configuration.ingress.fqdn<span class="w"> </span>--output<span class="w"> </span>tsv<span class="k">)</span>
+curl<span class="w"> </span><span class="s2">"</span><span class="nv">$API_URL</span><span class="s2">/api/accounts"</span>
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p><code>echo "$TAG"</code> prints a commit hash, the same as the last commit of your <code>main</code>. <code>curl</code> answers <code>[]</code>: an empty list of accounts from Azure SQL. The first time can take up to a minute, while the app starts and the database wakes up. In the portal, the app's <strong>Revisions</strong> shows one revision, and its <strong>Secrets</strong> shows <code>database-url</code> with the value hidden.</p>
+</details>
+<details class="tip">
+<summary>If curl doesn't answer</summary>
+<p><code>az containerapp logs show --name ledger-api --resource-group "$RG"</code> shows the log of the container. <code>Database 'ledger' on server '…' is not currently available</code> means the database is waking up from a pause: wait a minute and try again. A timeout or <code>Cannot open server</code> means the firewall: check the rule with <code>az sql server firewall-rule list --resource-group "$RG" --server "$SQL_SERVER"</code>. <code>ModuleNotFoundError: No module named 'pymssql'</code> means the image was built before you added the driver: check that <code>pymssql</code> is in <code>pyproject.toml</code> on <code>main</code>, and that the tag is of a later commit. <code>unauthorized</code> when pulling the image means the role <code>AcrPull</code> isn't active yet: wait five minutes and run <code>az containerapp update --name ledger-api --resource-group "$RG" --image "$ACR.azurecr.io/ledger-api:$TAG"</code>.</p>
+</details>
+<h2 id="7-the-web-page-in-the-cloud">7. The web page in the cloud<a class="headerlink" href="#7-the-web-page-in-the-cloud" title="Permanent link">&para;</a></h2>
+<p><strong>TODO, in the terminal:</strong> create the Container App <code>ledger-web</code> from the image <code>ledger-web</code> with the same tag, the same identity and environment, external ingress on port <strong>80</strong>, and the environment variable <code>API_BASE</code> set to the address of the API followed by <code>/api</code>. Then keep its address in <code>WEB_URL</code>.</p>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>Copy the command of the API, and change the name, the image, the target port and the environment variables. The page has no secret.</li>
+<li><code>API_BASE="$API_URL/api"</code>.</li>
+<li><code>WEB_URL</code> is read like <code>API_URL</code>, from the app <code>ledger-web</code>.</li>
+</ul>
+</details>
+<p>Now the API has to allow the page's origin. Set <code>CORS_ORIGINS</code> on the API:</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>containerapp<span class="w"> </span>update<span class="w"> </span>--name<span class="w"> </span>ledger-api<span class="w"> </span>--resource-group<span class="w"> </span><span class="s2">"</span><span class="nv">$RG</span><span class="s2">"</span><span class="w"> </span>--set-env-vars<span class="w"> </span><span class="nv">CORS_ORIGINS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WEB_URL</span><span class="s2">"</span><span class="w"> </span>--output<span class="w"> </span>none
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WEB_URL</span><span class="s2">"</span>
+</code></pre></div>
+<details class="success">
+<summary>What you should see</summary>
+<p>Open the address in the browser: the page of <code>ledger</code>, served by nginx in Azure, with empty balances. Add a transaction with the form: it appears, and <code>curl "$API_URL/api/accounts"</code> shows its account. <code>$WEB_URL/config.js</code> shows the address of the API that <code>write-config.sh</code> wrote. Send the address to a classmate: it works on their computer too.</p>
+</details>
+<h2 id="8-every-merge-deploys-itself">8. Every merge deploys itself<a class="headerlink" href="#8-every-merge-deploys-itself" title="Permanent link">&para;</a></h2>
+<p>In <code>.github/workflows/ci.yml</code>, on a branch <code>feature/deploy</code>, add a third job after <code>images</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="c1"># Deploys the images of this commit to the two Container Apps, and checks that the API answers.</span>
+<span class="w">  </span><span class="nt">deploy</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">images</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">permissions</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span>
+<span class="w">      </span><span class="nt">id-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
+<span class="w">    </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">REGISTRY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ vars.ACR_NAME }}.azurecr.io</span>
+<span class="w">      </span><span class="nt">RG</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ vars.RESOURCE_GROUP }}</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sign in to Azure as the identity of the workflow</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure/login@v3</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">client-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.AZURE_CLIENT_ID }}</span>
+<span class="w">          </span><span class="nt">tenant-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.AZURE_TENANT_ID }}</span>
+<span class="w">          </span><span class="nt">subscription-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.AZURE_SUBSCRIPTION_ID }}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deploy the API</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">az containerapp update --name ledger-api --resource-group $RG --image $REGISTRY/ledger-api:$GITHUB_SHA --output none</span>
+<span class="w">      </span><span class="c1"># TODO: a step "Deploy the web page" that does the same for the Container App ledger-web.</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Check that the API answers</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">API_URL=https://$(az containerapp show --name ledger-api --resource-group $RG --query properties.configuration.ingress.fqdn --output tsv)</span>
+<span class="w">          </span><span class="no"># The first request may wake the API up: try for up to two minutes.</span>
+<span class="w">          </span><span class="no">for attempt in $(seq 1 12); do</span>
+<span class="w">            </span><span class="no">if curl --silent --fail --max-time 10 "$API_URL/api/accounts"; then</span>
+<span class="w">              </span><span class="no">echo</span>
+<span class="w">              </span><span class="no">echo "The API answers at $API_URL"</span>
+<span class="w">              </span><span class="no">exit 0</span>
+<span class="w">            </span><span class="no">fi</span>
+<span class="w">            </span><span class="no">echo "Attempt $attempt: no answer yet"</span>
+<span class="w">            </span><span class="no">sleep 10</span>
+<span class="w">          </span><span class="no">done</span>
+<span class="w">          </span><span class="no">echo "The API doesn't answer at $API_URL"</span>
+<span class="w">          </span><span class="no">exit 1</span>
+</code></pre></div>
+<p><strong>TODO, in <code>.github/workflows/ci.yml</code>:</strong> write the step "Deploy the web page", as the comment describes.</p>
+<p>To see the deployment change something, also change a visible text of the page, for example its title in <code>frontend/index.html</code>. Commit, push, open a pull request, merge it with <strong>Create a merge commit</strong>, and follow the run.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p>Three jobs in a row: <code>checks</code>, <code>images</code>, <code>deploy</code>. The last step prints the accounts and <code>The API answers at https://…</code>. Reload the page: it shows the new title. In the portal, each app has a second revision, with the image of the merge commit. From now on, every merged pull request reaches the cloud by itself.</p>
+</details>
+<h2 id="9-the-readme-and-the-cost">9. The README and the cost<a class="headerlink" href="#9-the-readme-and-the-cost" title="Permanent link">&para;</a></h2>
+<p>Delete the image <code>ledger-api:manual</code>: only the workflow pushes images now.</p>
+<details class="tip">
+<summary>Hint</summary>
+<p><code>az acr repository delete</code> with <code>--image ledger-api:manual</code>. It asks for confirmation.</p>
+</details>
+<p>In the section <strong>Azure</strong> of your <code>README.md</code>, add the commands of this lab, in order, with the values as variables and <strong>never the password</strong>: the database, the identity of the workflow and its federated credentials, the settings on GitHub, the environment, the identity of the apps, and the two Container Apps. Add the address of the page, and the cost of each resource (see <a href="../notes/#cost-and-clean-up">Cost and clean-up</a>). Merge it through a pull request.</p>
+<details class="success">
+<summary>What you should see</summary>
+<p>Anyone with an Azure subscription can recreate your deployment from the README, with their own password. In <strong>Cost Management</strong>, the registry is the only resource that costs something: the database stays at zero inside its free monthly amount.</p>
+</details>
+<p>Keep everything running: the application is live at the address of the page.</p>
+<p><a class="md-button" href="../notes/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Previous: Cloud deployment and secrets</a> <a class="md-button md-button--primary" href="../">Back to the session <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg></span></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../notes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Cloud deployment and secrets">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Cloud deployment and secrets
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../assets/katex.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
