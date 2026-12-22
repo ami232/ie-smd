@@ -81,7 +81,7 @@ Due dates, submissions and grades are always on Blackboard.
 
 Generative AI is **allowed and encouraged** in this course, under the three rules below, in every activity **except when an activity explicitly says otherwise**. Professional developers use AI assistants every day, and you should learn to use them well. The rules:
 
-1. **You are responsible for every line you submit.** Assume AI output is wrong until you have run it and understood it. In the exam and in the live demo, you will be asked to explain your code.
+1. **You are responsible for every line you submit.** Assume AI output is wrong until you have run it and understood it. In the live demo, you will be asked to explain your code.
 2. **Acknowledge it.** State which tool you used, for what, and with which prompts, as the syllabus describes. Acknowledging AI use does not lower your grade.
 3. **Learn the fundamentals first.** AI makes a developer who understands the basics much faster. A developer who doesn't understand them, it makes much slower at debugging. The labs are designed for you to type the commands and read the errors yourself. For the same reason, a few activities are done without AI, and they say so at the top: the first is [Lab 5](topics/05-git-collaboration/lab.md), on Git.
 

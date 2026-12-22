@@ -268,7 +268,7 @@ The four modules of `ledger` are a template: your `models.py` holds the entities
 ## Common mistakes
 
 - **Moving code and changing it at the same time.** If the output changes, you can't tell whether the move or the edit broke it. Move first, compare, commit; then change.
-- **Forgetting to update the entry point.** After moving `main` to `cli.py`, `uv run ledger` fails with `AttributeError: module 'ledger' has no attribute 'main'` until `pyproject.toml` says `ledger.cli:main`.
+- **Forgetting to update the entry point.** After moving `main` to `cli.py`, `uv run ledger` fails with `ImportError: cannot import name 'main' from 'ledger'` until `pyproject.toml` says `ledger.cli:main`.
 - **Imports from the current folder.** `import models` (instead of `from ledger import models`) may work when you run a file directly from `src/ledger/`, and fails everywhere else.
 - **Printing inside `reports.py`.** A calculation that prints can't be reused by an API or checked without reading the terminal. Return the value; let `cli.py` print it.
 - **One module per function.** Splitting by function rather than by concern gives many tiny files that always change together.

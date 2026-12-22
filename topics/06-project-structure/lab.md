@@ -232,7 +232,7 @@ A few lines such as `Built ledger` (uv noticed the change in `pyproject.toml` an
 NotImplementedError
 ```
 
-The command now starts in `cli.main`, which calls `reports.balances`, which is one of your TODOs. If you get `AttributeError: module 'ledger' has no attribute 'main'` instead, `pyproject.toml` still says `ledger:main`.
+The command now starts in `cli.main`, which calls `reports.balances`, which is one of your TODOs. If you get `ImportError: cannot import name 'main' from 'ledger'` instead, `pyproject.toml` still says `ledger:main`.
 
 </details>
 
