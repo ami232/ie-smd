@@ -1,0 +1,3314 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Material docente — estadística, machine learning y desarrollo de software">
+      
+      
+      
+        <link rel="canonical" href="https://alberpro.com/ie-smd/topics/10-frontend/notes/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../lab/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Frontend fundamentals and API consumption - IE · Software Management & Development</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frontend-fundamentals-and-api-consumption" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="IE · Software Management &amp; Development" class="md-header__button md-logo" aria-label="IE · Software Management & Development" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IE · Software Management & Development
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Frontend fundamentals and API consumption
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="IE · Software Management &amp; Development" class="md-nav__button md-logo" aria-label="IE · Software Management & Development" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IE · Software Management & Development
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Management &amp; Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-dev-environments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Development environments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Development environments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments and reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: know your machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-dev-environments/machine_card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-linux-shell/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Linux and the shell
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Linux and the shell
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The shell and the system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting up the course environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-linux-shell/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a ledger in the shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-python-uv/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Python projects with uv
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Python projects with uv
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-python-uv/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python projects and environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-python-uv/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger becomes a Python project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04-dependencies-tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Dependencies and developer tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Dependencies and developer tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-dependencies-tools/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies and the lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-dependencies-tools/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: writing and checking the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-git-collaboration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Git and collaboration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5. Git and collaboration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-git-collaboration/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version control with Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-git-collaboration/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: your app's repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../06-project-structure/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Software design and project structure
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. Software design and project structure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-project-structure/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software design and project structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-project-structure/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: from one file to a package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../07-databases/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Databases and persistence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7. Databases and persistence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-databases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Databases and persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-databases/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in a database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../08-fastapi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Backend APIs with FastAPI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8. Backend APIs with FastAPI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-fastapi/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web APIs with FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-fastapi/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a web API for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../09-testing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Testing and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    9. Testing and continuous integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-testing/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-testing/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: tests and CI for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Frontend and API consumption
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    10. Frontend and API consumption
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend fundamentals and API consumption
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend fundamentals and API consumption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-web-page-talks-to-an-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a web page talks to an API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How a web page talks to an API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-side-or-client-side-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server-side or client-side rendering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#html-the-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTML: the structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#css-a-little-appearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CSS: a little appearance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#javascript-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JavaScript in the browser
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="JavaScript in the browser">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-dom-the-page-as-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The DOM: the page as objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-developer-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The developer tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asking-the-api-with-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking the API with fetch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Asking the API with fetch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetch-doesnt-fail-on-4xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fetch doesn't fail on 4xx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-api-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the API is
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendering-json-into-the-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendering JSON into the page
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rendering JSON into the page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#textcontent-not-innerhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        textContent, not innerHTML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#money-stays-a-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Money stays a string
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forms-that-send-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forms that send data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showing-errors-to-the-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Showing errors to the user
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-same-origin-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same-origin policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cors-the-api-says-who-may-call-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS: the API says who may call it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CORS: the API says who may call it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The preflight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cors-in-fastapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS in FastAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving-the-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving the frontend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frameworks-and-build-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frameworks and build tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#designing-the-frontend-of-your-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designing the frontend of your module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercises
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: a web page for the ledger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../11-docker/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Containers and configuration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    11. Containers and configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-docker/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Containers and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-docker/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../12-cloud-registry/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. The cloud and container registries
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    12. The cloud and container registries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cloud-registry/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The cloud and container registries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cloud-registry/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the images of the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../13-cloud-deployment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Cloud deployment and secrets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    13. Cloud deployment and secrets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-cloud-deployment/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud deployment and secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-cloud-deployment/lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab: the ledger in Azure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-web-page-talks-to-an-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a web page talks to an API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How a web page talks to an API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-side-or-client-side-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server-side or client-side rendering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#html-the-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTML: the structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#css-a-little-appearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CSS: a little appearance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#javascript-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JavaScript in the browser
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="JavaScript in the browser">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-dom-the-page-as-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The DOM: the page as objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-developer-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The developer tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asking-the-api-with-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking the API with fetch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Asking the API with fetch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetch-doesnt-fail-on-4xx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fetch doesn't fail on 4xx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-api-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the API is
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendering-json-into-the-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendering JSON into the page
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rendering JSON into the page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#textcontent-not-innerhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        textContent, not innerHTML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#money-stays-a-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Money stays a string
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forms-that-send-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forms that send data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showing-errors-to-the-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Showing errors to the user
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-same-origin-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same-origin policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cors-the-api-says-who-may-call-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS: the API says who may call it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CORS: the API says who may call it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The preflight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cors-in-fastapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORS in FastAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving-the-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving the frontend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frameworks-and-build-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frameworks and build tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#designing-the-frontend-of-your-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designing the frontend of your module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercises
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="frontend-fundamentals-and-api-consumption">Frontend fundamentals and API consumption<a class="headerlink" href="#frontend-fundamentals-and-api-consumption" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">What you need first</p>
+<p><code>ledger</code> with a web API (<em>application programming interface</em>: a program that other programs call over the network) and its tests (see <a href="../../09-testing/lab/">Lab: tests and CI for the ledger</a>): the endpoints under <code>/api</code>, their status codes (<code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, <code>422</code>) and their JSON (<em>JavaScript Object Notation</em>, the text format of the data they exchange; see <a href="../../08-fastapi/notes/">Web APIs with FastAPI</a>). You don't need to know any JavaScript: this page explains the parts you use.</p>
+</div>
+<h2 id="how-a-web-page-talks-to-an-api">How a web page talks to an API<a class="headerlink" href="#how-a-web-page-talks-to-an-api" title="Permanent link">&para;</a></h2>
+<p>The API of <code>ledger</code> answers HTTP (<em>HyperText Transfer Protocol</em>, the protocol of the web) requests with JSON. That is perfect for programs, and useless for a person who wants to see the balances or record a lunch without typing <code>curl</code>. A <strong>frontend</strong> is the part of an application that people use: here, a web page with the balances, the list of transactions, a form to add one and a button to delete one. The API, the code that keeps the data and applies the rules, is the <strong>backend</strong>.</p>
+<p>A web page is made of three kinds of file, each with one job:</p>
+<ul>
+<li><strong>HTML</strong> (<em>HyperText Markup Language</em>) describes the <strong>content and structure</strong> of the page: a heading, a list, a table, a form.</li>
+<li><strong>CSS</strong> (<em>Cascading Style Sheets</em>) describes its <strong>appearance</strong>: fonts, colours, spacing, layout.</li>
+<li><strong>JavaScript</strong> gives it <strong>behaviour</strong>: code that runs in the browser, reacts to clicks, asks the API for data and changes the page.</li>
+</ul>
+<p>When you open the page, the browser makes several requests. First it asks a server for the HTML file. The HTML names the CSS and JavaScript files, so the browser asks for those too. Then the JavaScript runs in the browser and sends its own requests, to the API, and puts the JSON it receives into the page:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser
+    participant F as Frontend server (port 5500)
+    participant A as API (port 8000)
+    B-&gt;&gt;F: GET /index.html, /style.css, /app.js
+    F--&gt;&gt;B: the files of the page
+    B-&gt;&gt;A: GET /api/accounts (sent by app.js)
+    A--&gt;&gt;B: 200, JSON
+    Note over B: app.js puts the balances into the page</code></pre>
+<p>The two servers do very different work. The frontend server only sends files, the same to everybody; it runs no code of yours. Your JavaScript runs on the user's computer, inside the browser. Only the API runs your Python, holds the database and decides what is allowed.</p>
+<h3 id="server-side-or-client-side-rendering">Server-side or client-side rendering<a class="headerlink" href="#server-side-or-client-side-rendering" title="Permanent link">&para;</a></h3>
+<p>The diagram above is one of two ways to put data into a web page. The difference is <strong>where the HTML with the data is built</strong>: on the server, or in the browser.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Definition: server-side and client-side rendering</p>
+<p>With <strong>server-side rendering</strong>, the server builds the complete HTML of the page for every request: it reads the database, fills an HTML template with the data and sends the result. The browser only shows it.</p>
+<p>With <strong>client-side rendering</strong>, the server sends a page with no data. JavaScript running in the browser asks an API for the data, as JSON, and builds the visible content from it.</p>
+</div>
+<p>Take the list of transactions. With server-side rendering, the browser asks for <code>/transactions</code> and receives a table that already has its 56 rows: a <strong>template engine</strong> (Jinja2 in Python, used by Flask and available in FastAPI) turned the rows of the database into <code>&lt;tr&gt;</code> elements on the server. Recording a transaction sends the form to the server, which saves it and answers with a whole new page. With client-side rendering, the browser receives an empty table and <code>app.js</code>. The script sends <code>GET /api/transactions</code>, receives a JSON list and adds the rows. Recording a transaction is a <code>POST</code> of JSON, after which the script updates the table without reloading the page.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Server-side rendering</th>
+<th>Client-side rendering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the server sends</td>
+<td>complete HTML, data included</td>
+<td>files with no data, then JSON from the API</td>
+</tr>
+<tr>
+<td>Where your code builds the page</td>
+<td>on the server (Python and a template)</td>
+<td>in the browser (JavaScript)</td>
+</tr>
+<tr>
+<td>First view</td>
+<td>complete when it arrives</td>
+<td>empty until the script runs and the data arrives</td>
+</tr>
+<tr>
+<td>After a click or a form</td>
+<td>a new page from the server</td>
+<td>the script changes only what changed</td>
+</tr>
+<tr>
+<td>Other clients (a mobile app, scripts)</td>
+<td>get HTML pages, which they can't use: the server needs an API as well</td>
+<td>use the same API as the page</td>
+</tr>
+<tr>
+<td>Search engines and link previews</td>
+<td>read the content</td>
+<td>may see an empty page</td>
+</tr>
+<tr>
+<td>Servers and origins</td>
+<td>one server, one origin</td>
+<td>files and API apart, two origins: the API needs CORS (<em>Cross-Origin Resource Sharing</em>, explained below)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Advantages of server-side rendering.</strong> The first view is fast and complete, because there is no second request for the data. The page works with little or no JavaScript, and search engines read all of it. There is one server and one origin, so the browser's <a href="#the-same-origin-policy">same-origin policy</a> never gets in the way, and the data and the rules stay on the server.</p>
+<p><strong>Advantages of client-side rendering.</strong> The backend is a single API that every client uses: the web page, a mobile app, other programs, tests with <code>curl</code>. The page can change one row or one balance without reloading, so it feels like an application. The frontend is a few static files that any web server can send, and it can be developed and deployed apart from the API, even by another team.</p>
+<p>Neither is better in general. Sites whose content must appear at once and be found by search engines, such as news, online shops or documentation, lean towards server-side rendering. Tools that people use for a while after logging in, such as dashboards, email or online banking, often use client-side rendering. Many frameworks mix both: they build the first view on the server and let JavaScript take over afterwards.</p>
+<p><code>ledger</code> uses client-side rendering because its API already exists and is tested: the page is just one more client of it, and the same holds for the modules of the group project. The price is the second origin, which the second half of this page deals with, in <a href="#the-same-origin-policy">The same-origin policy</a> and <a href="#cors-the-api-says-who-may-call-it">CORS</a>.</p>
+<h2 id="html-the-structure">HTML: the structure<a class="headerlink" href="#html-the-structure" title="Permanent link">&para;</a></h2>
+<p>An HTML file is text with <strong>elements</strong>: a start tag, content, and an end tag. Tags can have <strong>attributes</strong>, written inside the start tag:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Balances<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">ul</span> <span class="na">id</span><span class="o">=</span><span class="s">"accounts"</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Amount <span class="p">&lt;</span><span class="nt">input</span> <span class="na">name</span><span class="o">=</span><span class="s">"amount"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"-12.50"</span> <span class="na">required</span><span class="p">&gt;&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+</code></pre></div>
+<ul>
+<li><code>&lt;h2&gt;</code> is a heading; <code>&lt;ul&gt;</code> a list, whose items are <code>&lt;li&gt;</code> elements; <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (a row) and <code>&lt;td&gt;</code> (a cell) a table.</li>
+<li><code>id="accounts"</code> gives an element a unique name, so that JavaScript can find it.</li>
+<li><code>&lt;input&gt;</code> is a text field and has no end tag. <code>name</code> is the name of its value when the form is sent, and <code>required</code> stops the form from being sent while the field is empty.</li>
+</ul>
+<p>The elements nest inside each other and form a tree. The whole page lives inside <code>&lt;html&gt;</code>, with two parts: <code>&lt;head&gt;</code>, with information about the page (its title, the CSS and the scripts it loads), and <code>&lt;body&gt;</code>, with what is shown. The <code>&lt;head&gt;</code> of the <code>ledger</code> page loads its other files:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"style.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"config.js"</span> <span class="na">defer</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"app.js"</span> <span class="na">defer</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><code>href</code> and <code>src</code> are relative paths: the browser asks the same server for them. <code>defer</code> runs the scripts in order once the whole HTML has been read, so that the elements they look for already exist.</p>
+<h2 id="css-a-little-appearance">CSS: a little appearance<a class="headerlink" href="#css-a-little-appearance" title="Permanent link">&para;</a></h2>
+<p>A CSS file is a list of <strong>rules</strong>. Each rule has a <strong>selector</strong>, which says which elements it applies to, and <strong>declarations</strong>, <code>property: value;</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">amount</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">right</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#b00020</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>table</code> selects every <code>&lt;table&gt;</code> element, <code>#accounts</code> the element with <code>id="accounts"</code>, and <code>.amount</code> every element with <code>class="amount"</code>. A class is a label that many elements can share, so JavaScript can change how an element looks by changing its class: an element with <code>class="error"</code> turns red. This is all the CSS this session needs; a page works without any.</p>
+<h2 id="javascript-in-the-browser">JavaScript in the browser<a class="headerlink" href="#javascript-in-the-browser" title="Permanent link">&para;</a></h2>
+<p>JavaScript is a different language from Python, but the ideas you need are the same:</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>total = 0</code></td>
+<td><code>let total = 0;</code> (can change) or <code>const API_BASE = "...";</code> (can't)</td>
+</tr>
+<tr>
+<td><code>def show(text):</code></td>
+<td><code>function show(text) { ... }</code></td>
+</tr>
+<tr>
+<td><code>f"{name}: {balance}"</code></td>
+<td><code>`${name}: ${balance}`</code> (between backticks)</td>
+</tr>
+<tr>
+<td><code>{"name": "checking"}</code> (dict)</td>
+<td><code>{ name: "checking" }</code> (object), read with <code>account.name</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code> (list)</td>
+<td><code>[1, 2, 3]</code> (array)</td>
+</tr>
+<tr>
+<td><code>for account in accounts:</code></td>
+<td><code>for (const account of accounts) { ... }</code></td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code># a comment</code></td>
+<td><code>// a comment</code></td>
+</tr>
+</tbody>
+</table>
+<p>Blocks are delimited by braces <code>{ }</code>, not by indentation, and statements end with <code>;</code>. JSON looks like JavaScript objects and arrays because it comes from them, as its name, <em>JavaScript Object Notation</em>, says.</p>
+<h3 id="the-dom-the-page-as-objects">The DOM: the page as objects<a class="headerlink" href="#the-dom-the-page-as-objects" title="Permanent link">&para;</a></h3>
+<p>When the browser reads the HTML, it builds the <strong>DOM</strong> (<em>Document Object Model</em>): the tree of elements as objects that JavaScript can read and change. Changing the DOM changes the page on the screen, at once, without reloading it.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">accountsList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#accounts"</span><span class="p">);</span><span class="w">   </span><span class="c1">// find an element</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"li"</span><span class="p">);</span><span class="w">                   </span><span class="c1">// create a new one</span>
+<span class="nx">item</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"checking: 3349.10"</span><span class="p">;</span><span class="w">                      </span><span class="c1">// set its text</span>
+<span class="nx">accountsList</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">item</span><span class="p">);</span><span class="w">                                   </span><span class="c1">// add it to the page</span>
+
+<span class="nx">accountsList</span><span class="p">.</span><span class="nx">replaceChildren</span><span class="p">();</span><span class="w">                              </span><span class="c1">// empty the list</span>
+</code></pre></div>
+<p><code>document.querySelector</code> takes a CSS selector and returns the first element that matches it. <code>textContent</code> is the text of an element.</p>
+<h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h3>
+<p>JavaScript reacts to what the user does through <strong>events</strong>: a click, a key, a form being sent. <code>addEventListener</code> registers a function that the browser calls each time the event happens:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">deleteTransaction</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="p">));</span>
+</code></pre></div>
+<p><code>() =&gt; ...</code> is a short way to write a function with no name, like <code>lambda</code> in Python. The page doesn't run from top to bottom and stop: after its first run, the code waits for events.</p>
+<h3 id="the-developer-tools">The developer tools<a class="headerlink" href="#the-developer-tools" title="Permanent link">&para;</a></h3>
+<p>Every browser has <strong>developer tools</strong>, opened with <span class="keys"><kbd class="key-f12">F12</kbd></span> (or right-click on the page and <strong>Inspect</strong>). Three tabs matter here:</p>
+<ul>
+<li><strong>Console</strong>: the errors of your JavaScript, and the messages of <code>console.log(...)</code>, the <code>print</code> of JavaScript.</li>
+<li><strong>Network</strong>: every request the page sent, with its method, URL (<em>Uniform Resource Locator</em>, its address), status code, headers and body. <strong>Headers</strong> are lines <code>Name: value</code> sent before the body of a request or an answer, with information about the message rather than the data: the type of the body (<code>Content-Type: application/json</code>), its size, or the website that sent the request (<code>Origin</code>). It is the browser's version of <code>curl -i</code>.</li>
+<li><strong>Elements</strong>: the DOM as it is now, after your JavaScript changed it.</li>
+</ul>
+<p>When the page doesn't do what you expect, open the console first.</p>
+<h2 id="asking-the-api-with-fetch">Asking the API with <code>fetch</code><a class="headerlink" href="#asking-the-api-with-fetch" title="Permanent link">&para;</a></h2>
+<p><code>fetch</code> sends an HTTP request from JavaScript. Asking for the balances looks like this:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"http://localhost:8000/api/accounts"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="c1">// accounts is [{name: "checking", balance: "3349.10"}, {name: "savings", ...}]</span>
+</code></pre></div>
+<p>A request over the network takes time, from milliseconds to seconds. A browser can't stop while it waits, or the page would freeze. So <code>fetch</code> doesn't return the response: it returns a <strong>promise</strong>, an object that will hold the response when it arrives. <code>await</code> waits for the promise and gives its value, while the browser goes on with other work. <code>response.json()</code> reads the body, which may still be arriving, so it returns a promise too.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Definition: async and await</p>
+<p>A function that takes time returns a <strong>promise</strong> of its result. Inside a function declared with <strong><code>async</code></strong>, <strong><code>await</code></strong> waits for a promise and returns its value; meanwhile, the browser keeps responding to the user. An <code>async</code> function itself returns a promise, so its caller uses <code>await</code> too.</p>
+</div>
+<p>The <code>response</code> has what <code>curl -i</code> showed you: <code>response.status</code> (<code>200</code>, <code>404</code>…), <code>response.ok</code> (true for any <code>2xx</code> status), <code>response.headers</code>, and the body.</p>
+<h3 id="fetch-doesnt-fail-on-4xx"><code>fetch</code> doesn't fail on <code>4xx</code><a class="headerlink" href="#fetch-doesnt-fail-on-4xx" title="Permanent link">&para;</a></h3>
+<p>This is the most common surprise. <code>fetch</code> raises an error only when there is <strong>no answer</strong>: the server isn't running, the network is down, or the browser blocked the answer (see <a href="#the-same-origin-policy">The same-origin policy</a>). A <code>404</code> or a <code>400</code> is an answer, so <code>fetch</code> returns it normally, and your code must check <code>response.ok</code>. The page of the lab does it once, in a function that every request goes through:</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">callApi</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">response</span><span class="p">;</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">API_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`No answer from the API at </span><span class="si">${</span><span class="nx">API_BASE</span><span class="si">}</span><span class="sb">: see the browser console`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">response</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">errorMessage</span><span class="p">(</span><span class="nx">response</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">204</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="c1">// 204 No Content: there is no body to read</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>try</code>, <code>catch</code> and <code>throw</code> work like <code>try</code>, <code>except</code> and <code>raise</code> in Python. <code>callApi</code> turns both kinds of failure into an <code>Error</code> with a message for the user, so the code that calls it handles all errors in one place.</p>
+<h3 id="where-the-api-is">Where the API is<a class="headerlink" href="#where-the-api-is" title="Permanent link">&para;</a></h3>
+<p><code>API_BASE</code> is the address of the API, <code>"http://localhost:8000/api"</code>. It changes from one place to another: on your laptop it is <code>localhost</code>, and in the cloud it will be another address. So it lives alone in a small file, <code>config.js</code>, loaded before <code>app.js</code>, and nothing else in the code has the address written in it. Changing where the frontend looks for the API means changing one line, not searching the code. It is the same idea as keeping the database URL in one place in <code>db.py</code>.</p>
+<h2 id="rendering-json-into-the-page">Rendering JSON into the page<a class="headerlink" href="#rendering-json-into-the-page" title="Permanent link">&para;</a></h2>
+<p>To show the transactions, the page asks for them, empties the table, and adds one row per transaction, with one cell per field:</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">loadTransactions</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">transactions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">callApi</span><span class="p">(</span><span class="s2">"/transactions"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">transactionsBody</span><span class="p">.</span><span class="nx">replaceChildren</span><span class="p">();</span><span class="w"> </span><span class="c1">// empty the table</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">transactions</span><span class="p">.</span><span class="nx">reverse</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"tr"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">date</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">account</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">description</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">category</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">amount</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">cell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"td"</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">cell</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">value</span><span class="p">;</span>
+<span class="w">      </span><span class="nx">row</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">cell</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">transactionsBody</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">row</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The page is built again from the API's data after every change. It is the simplest way to keep the page and the database in agreement: the database is the truth, and the page is a picture of it.</p>
+<h3 id="textcontent-not-innerhtml"><code>textContent</code>, not <code>innerHTML</code><a class="headerlink" href="#textcontent-not-innerhtml" title="Permanent link">&para;</a></h3>
+<p>Elements also have <code>innerHTML</code>, which reads its value as HTML. It is tempting, <code>row.innerHTML = "&lt;td&gt;" + t.description + "&lt;/td&gt;"</code>, and dangerous: the description is text typed by a user, and if someone records a transaction whose description is <code>&lt;img src=x onerror="..."&gt;</code>, the browser of everyone who opens the page runs their code. This attack is called <strong>cross-site scripting</strong> (XSS). <code>textContent</code> always shows text as text. Use it for any data that comes from the API.</p>
+<h3 id="money-stays-a-string">Money stays a string<a class="headerlink" href="#money-stays-a-string" title="Permanent link">&para;</a></h3>
+<p>JavaScript has a single type of number, a binary floating-point number like Python's <code>float</code>, so <code>0.1 + 0.2</code> is <code>0.30000000000000004</code> there too. The API sends amounts as strings, <code>"-12.50"</code>, precisely so that no client reads them as floats. The page shows them as they come, and sends what the user typed as a string, without converting it into a number. The calculations stay in the API, in <code>Decimal</code>.</p>
+<h2 id="forms-that-send-data">Forms that send data<a class="headerlink" href="#forms-that-send-data" title="Permanent link">&para;</a></h2>
+<p>A form groups the fields of a new transaction and a button. Clicking the button sends a <strong>submit</strong> event. By default, the browser then sends the form itself and loads a new page. The page of <code>ledger</code> stops that, and sends the data with <code>fetch</code> instead:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">form</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"submit"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span><span class="w"> </span><span class="c1">// stay on this page: the code below sends the data</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">transaction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">fromEntries</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">FormData</span><span class="p">(</span><span class="nx">form</span><span class="p">));</span>
+<span class="w">  </span><span class="c1">// transaction is {date: "2026-03-31", account: "checking", ..., amount: "-12.50"}</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">callApi</span><span class="p">(</span><span class="s2">"/transactions"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">transaction</span><span class="p">),</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">});</span>
+</code></pre></div>
+<ul>
+<li><code>new FormData(form)</code> collects the value of every field by its <code>name</code>, and <code>Object.fromEntries</code> turns them into an object whose keys are the names of the fields. That is why the fields are called <code>date</code>, <code>account</code>, <code>description</code>, <code>category</code> and <code>amount</code>: the names of the fields of <code>NewTransaction</code> in the API.</li>
+<li>The second argument of <code>fetch</code> sets the method, the headers and the body, as <code>-X</code>, <code>-H</code> and <code>-d</code> do in <code>curl</code>.</li>
+<li><code>JSON.stringify</code> turns the object into JSON text, and the header <code>Content-Type: application/json</code> tells the API that the body is JSON. Without it, FastAPI answers <code>422</code>.</li>
+</ul>
+<p>After a <code>201</code>, the page clears the form and loads the data again, so the new transaction and the new balance appear.</p>
+<h2 id="showing-errors-to-the-user">Showing errors to the user<a class="headerlink" href="#showing-errors-to-the-user" title="Permanent link">&para;</a></h2>
+<p>An error the user can't see is an error the user can't fix. The API already explains every refusal in the field <code>detail</code> of its JSON, and the page should show that explanation, not just "something went wrong". The shape of <code>detail</code> depends on who refused the request:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Who refused</th>
+<th><code>detail</code></th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>400</code></td>
+<td>your code, a business rule</td>
+<td>a string</td>
+<td><code>"there is no account called 'credit'"</code></td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>your code, nothing with that id</td>
+<td>a string</td>
+<td><code>"there is no transaction 57"</code></td>
+</tr>
+<tr>
+<td><code>422</code></td>
+<td>FastAPI and Pydantic, the shape of the request</td>
+<td>a list of problems</td>
+<td><code>[{"loc": ["body", "amount"], "msg": "Input should be a valid decimal", ...}]</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a <code>422</code>, each problem names the field in <code>loc</code> (its last element is the field's name) and explains it in <code>msg</code>. A good message for the user puts the status and the explanation together: <code>422 Unprocessable Content: amount: Input should be a valid decimal</code>.</p>
+<p>The browser can check some things before sending, with attributes such as <code>required</code> or <code>type="date"</code>, which gives the user a quicker answer. That is a convenience, not a protection: anyone can send a request to the API without the page, with <code>curl</code> or a script. The API must check everything, always, and the page must be ready to show what it refuses.</p>
+<h2 id="the-same-origin-policy">The same-origin policy<a class="headerlink" href="#the-same-origin-policy" title="Permanent link">&para;</a></h2>
+<p>The page comes from <code>http://localhost:5500</code> and the API is at <code>http://localhost:8000</code>. The first time the page calls the API, nothing appears, and the console says:</p>
+<div class="highlight"><pre><span></span><code>Access to fetch at 'http://localhost:8000/api/accounts' from origin 'http://localhost:5500'
+has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the
+requested resource.
+</code></pre></div>
+<p>The API received the request and answered <code>200</code> (its terminal shows it), but the browser refused to give the answer to your JavaScript.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Definition: origin and same-origin policy</p>
+<p>The <strong>origin</strong> of a page is the combination of its scheme, host and port: <code>http://localhost:5500</code>. Two URLs have the <strong>same origin</strong> only if all three are equal. By the <strong>same-origin policy</strong>, JavaScript in a page can read answers only from its own origin, unless the other server says that it allows it.</p>
+</div>
+<p>So <code>http://localhost:5500</code> and <code>http://localhost:8000</code> are different origins (different port), and so are <code>http://localhost:5500</code> and <code>http://127.0.0.1:5500</code> (different host, even if it is the same computer). The path doesn't count: <code>http://localhost:8000/api/accounts</code> and <code>http://localhost:8000/docs</code> have the same origin.</p>
+<p>An origin is the address of the <strong>website the page came from</strong>, not the address of the computer that runs it. In production, the page of <code>ledger</code> is served at, say, <code>https://ledger.example.com</code>. Thousands of users open it, from home, from a phone, from the office, each with a different IP address; all their browsers loaded the page from <code>https://ledger.example.com</code>, so all their requests carry that origin. If the same user also has a page from <code>https://evil.example</code> open in another tab, the requests of that page carry <code>https://evil.example</code>, a different origin. The IP address of the user plays no part. Limiting which IP addresses can reach a server is a different tool, a firewall rule.</p>
+<p>The reason is your browser's cookies. You are logged in to your bank in one tab, and you open a malicious page in another. If its JavaScript could send requests to the bank and read the answers, the browser would add your bank's cookies to them, and the page would read your accounts. The same-origin policy stops this: a page can't read what other sites answer, unless those sites agree.</p>
+<h2 id="cors-the-api-says-who-may-call-it">CORS: the API says who may call it<a class="headerlink" href="#cors-the-api-says-who-may-call-it" title="Permanent link">&para;</a></h2>
+<p><strong>CORS</strong> (<em>Cross-Origin Resource Sharing</em>) is how a server agrees. The browser adds a header <code>Origin</code> to every request that a page sends to another origin, and the server answers with a header <code>Access-Control-Allow-Origin</code> naming the origins it accepts. If the page's origin is there, the browser hands the answer to the JavaScript; if not, it blocks it.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant P as Page from localhost:5500
+    participant A as API on localhost:8000
+    P-&gt;&gt;A: GET /api/accounts&lt;br/&gt;Origin: http://localhost:5500
+    A--&gt;&gt;P: 200, JSON&lt;br/&gt;Access-Control-Allow-Origin: http://localhost:5500
+    Note over P: allowed: the browser gives the JSON to app.js</code></pre>
+<p><strong>The server decides, the browser blocks.</strong> The API doesn't refuse anything: it runs the request and sends the whole answer, data included, as it always does. Its decision is only the header it adds, or leaves out: a note that says which websites may read this answer. The browser receives the answer, compares the note with the origin of the page, and gives the answer to the page's JavaScript or hides it. That is why, when a page is blocked, the API's terminal shows <code>200 OK</code> and the error appears only in the browser's console. Each server keeps its own list: there is no list of the servers a page may call. A page can send requests anywhere; each server says which websites may read its answers.</p>
+<h3 id="the-preflight">The preflight<a class="headerlink" href="#the-preflight" title="Permanent link">&para;</a></h3>
+<p>For some requests, the browser asks permission before sending them, with a request of method <code>OPTIONS</code> called the <strong>preflight</strong>, and sends the real request only if the answer allows it. Which requests depends on what they look like, not on whether they change data:</p>
+<ul>
+<li>A <strong>simple request</strong> is sent directly, and the browser only checks the answer. It is a <code>GET</code>, or a <code>POST</code> with a body of a kind that an HTML form can send (form fields or plain text), and no headers other than a few basic ones.</li>
+<li><strong>Any other request gets a preflight</strong>: another method, such as <code>DELETE</code> or <code>PUT</code>; a body with <code>Content-Type: application/json</code>; or extra headers, such as <code>Authorization</code>.</li>
+</ul>
+<p>The line is there for historical reasons. HTML forms could always send simple requests to any website, so servers already had to be ready for them. Anything a form couldn't send is new, and needs the server's permission first. So a <code>POST</code> from an HTML form changes data and gets no preflight, while a <code>GET</code> with an <code>Authorization</code> header changes nothing and gets one. In <code>ledger</code>, the <code>GET</code>s are simple requests; the <code>POST</code> with JSON and the <code>DELETE</code> get a preflight.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant P as Page from localhost:5500
+    participant A as API on localhost:8000
+    P-&gt;&gt;A: OPTIONS /api/transactions&lt;br/&gt;Origin: http://localhost:5500&lt;br/&gt;Access-Control-Request-Method: POST&lt;br/&gt;Access-Control-Request-Headers: content-type
+    A--&gt;&gt;P: 200&lt;br/&gt;Access-Control-Allow-Origin: http://localhost:5500&lt;br/&gt;Access-Control-Allow-Methods: GET, POST, DELETE
+    P-&gt;&gt;A: POST /api/transactions, the JSON body
+    A--&gt;&gt;P: 201, the new transaction</code></pre>
+<p>In the <strong>Network</strong> tab, a <code>POST</code> from the page appears as two requests: the <code>OPTIONS</code> and the <code>POST</code>. If the preflight is refused, the <code>POST</code> is never sent.</p>
+<h3 id="cors-in-fastapi">CORS in FastAPI<a class="headerlink" href="#cors-in-fastapi" title="Permanent link">&para;</a></h3>
+<p>FastAPI answers CORS with a <strong>middleware</strong>: code that runs around every request, before and after the endpoint. You give it the list of allowed origins, methods and headers:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.middleware.cors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORSMiddleware</span>
+
+<span class="c1"># The origins of the web pages that may call this API from a browser.</span>
+<span class="n">CORS_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"http://localhost:5500"</span><span class="p">,</span> <span class="s2">"http://127.0.0.1:5500"</span><span class="p">]</span>
+
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
+    <span class="n">CORSMiddleware</span><span class="p">,</span>
+    <span class="n">allow_origins</span><span class="o">=</span><span class="n">CORS_ORIGINS</span><span class="p">,</span>
+    <span class="n">allow_methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">,</span> <span class="s2">"DELETE"</span><span class="p">],</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"Content-Type"</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The middleware answers the preflights by itself, and adds <code>Access-Control-Allow-Origin</code> to the answers for an origin in the list. For other origins, it adds nothing, and the browser blocks the answer.</p>
+<p>Three things to remember about CORS:</p>
+<ul>
+<li><strong>The server decides, the browser enforces.</strong> <code>curl</code> and Python scripts don't apply the same-origin policy: they read any answer. So CORS is not a protection of the API. An API that must be private needs authentication; CORS only controls which web pages can use it <strong>from a browser</strong>.</li>
+<li><strong>List the origins.</strong> <code>allow_origins=["*"]</code> accepts every page on the internet. It is acceptable for public data that needs no login, and a mistake for anything else. The list changes from one environment to another (your laptop, the cloud), so it is configuration, like <code>API_BASE</code>.</li>
+<li><strong>A CORS error is reported in the browser's console, not by the API.</strong> The API's terminal shows <code>200 OK</code>, because for the API everything went well.</li>
+</ul>
+<h2 id="serving-the-frontend">Serving the frontend<a class="headerlink" href="#serving-the-frontend" title="Permanent link">&para;</a></h2>
+<p>The browser needs to get the files of the page from a server. Opening <code>index.html</code> by double-clicking it loads it from a <code>file://</code> address instead, whose origin is <code>null</code>: many browsers then refuse requests to the API, and the result changes between browsers. Serve the files over HTTP instead.</p>
+<p>The frontend is <strong>static</strong>: three or four files that are sent as they are. Python includes a small server for this:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">5500</span><span class="w"> </span>--directory<span class="w"> </span>frontend
+</code></pre></div>
+<p>It sends the files of the folder <code>frontend/</code> at <code>http://localhost:5500</code>. It is meant for development: in production, a web server such as nginx, or a hosting service for static sites, does the same job, faster and safer.</p>
+<p>The page and the API then run on two ports, and so on two origins: that is why the API needs CORS. An alternative is to put both behind a single server that sends <code>/</code> to the files and <code>/api</code> to the API: then the page and the API have the same origin, and CORS is not needed. Both designs are common; with separate origins, the frontend and the API can be deployed and scaled separately.</p>
+<h2 id="frameworks-and-build-tools">Frameworks and build tools<a class="headerlink" href="#frameworks-and-build-tools" title="Permanent link">&para;</a></h2>
+<p>This page uses no framework: plain HTML, CSS and JavaScript, which every browser runs as they are. For a page like <code>ledger</code>'s, that is enough, and it shows what any frontend does underneath: requests with <code>fetch</code>, and changes to the DOM.</p>
+<p>Larger frontends use a <strong>framework</strong> such as React, Vue, Angular or Svelte. They split the page into <strong>components</strong> (a table of transactions, a form) and update the DOM automatically when the data changes, so the code doesn't build rows by hand. They usually come with a <strong>build step</strong>: tools such as Vite, installed with npm (the package manager of JavaScript, as <code>uv</code> is for Python), that turn the source code (often TypeScript, JavaScript with types) into the files the browser loads. The ideas of this page stay the same: the page is a client of the API, it must check <code>response.ok</code>, show the API's errors, and needs CORS when it comes from another origin.</p>
+<h2 id="designing-the-frontend-of-your-module">Designing the frontend of your module<a class="headerlink" href="#designing-the-frontend-of-your-module" title="Permanent link">&para;</a></h2>
+<p>For the module you own in the group project:</p>
+<ol>
+<li><strong>One section of the page per resource</strong> of your module: a list or table that shows it, loaded from your <code>GET</code> endpoint.</li>
+<li><strong>One form per action</strong> that creates or changes data, whose field names are the names of the fields of your Pydantic model.</li>
+<li><strong>Every error of your API shown to the user</strong>, with its <code>detail</code>: the <code>400</code>s of your business rules, the <code>404</code>s and the <code>422</code>s.</li>
+<li><strong>One configuration file</strong> with the API's address, and the page's origin in the API's CORS list.</li>
+</ol>
+<h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Opening <code>index.html</code> from the file explorer.</strong> Its origin is <code>null</code>. Serve the folder over HTTP.</li>
+<li><strong>Forgetting <code>await</code>.</strong> Without it, <code>fetch(...)</code> gives a promise, not a response, and <code>response.json</code> is not what you think. If you see <code>[object Promise]</code> on the page, an <code>await</code> is missing.</li>
+<li><strong>Not checking <code>response.ok</code>.</strong> <code>fetch</code> doesn't fail on <code>400</code> or <code>404</code>: the code goes on and tries to show the error's JSON as if it were data.</li>
+<li><strong>Forgetting <code>event.preventDefault()</code> in a form.</strong> The browser sends the form itself and reloads the page, and the error message disappears before you can read it.</li>
+<li><strong>Forgetting the header <code>Content-Type: application/json</code>.</strong> The API doesn't read the body as JSON and answers <code>422</code>.</li>
+<li><strong><code>localhost</code> in one place and <code>127.0.0.1</code> in another.</strong> They are different origins: the page at <code>http://127.0.0.1:5500</code> is blocked if CORS allows only <code>http://localhost:5500</code>.</li>
+<li><strong>Looking for a CORS error in the API's terminal.</strong> It says <code>200 OK</code>. The error is in the browser's console.</li>
+<li><strong><code>innerHTML</code> with data from the API.</strong> Use <code>textContent</code>.</li>
+<li><strong>Converting amounts into numbers in JavaScript.</strong> Keep them as strings; the API calculates.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Key takeaways</p>
+<ul>
+<li>A web page is <strong>HTML</strong> (structure), <strong>CSS</strong> (appearance) and <strong>JavaScript</strong> (behaviour). In <strong>server-side rendering</strong>, the server sends the complete HTML with the data; in <strong>client-side rendering</strong>, used here, the page's JavaScript asks the API for JSON and builds the page from it by changing the <strong>DOM</strong>. The first suits content that must appear at once and be found by search engines; the second, one API shared by several clients and pages that change without reloading.</li>
+<li><strong><code>fetch</code></strong> sends HTTP requests and returns a promise; <code>await</code> waits for it inside an <code>async</code> function. <code>fetch</code> fails only when there is no answer: a <code>4xx</code> must be detected with <strong><code>response.ok</code></strong>.</li>
+<li>Data goes into the page with <strong><code>textContent</code></strong>, never <code>innerHTML</code>. Forms send data with <code>preventDefault</code>, <code>FormData</code>, <code>JSON.stringify</code> and the header <code>Content-Type: application/json</code>. Every refusal of the API is shown to the user with its <code>detail</code>.</li>
+<li>The <strong>same-origin policy</strong> stops a page from reading answers from another origin (scheme, host and port). <strong>CORS</strong> lets the API name the origins it allows; the browser enforces it, with a <strong>preflight</strong> before any request that an HTML form couldn't send, such as a JSON <code>POST</code> or a <code>DELETE</code>. In FastAPI, <code>CORSMiddleware</code> with an explicit list of origins.</li>
+<li>The frontend is static files, served over HTTP (<code>python -m http.server</code> in development). The API's address (<code>API_BASE</code>) and the allowed origins are configuration, kept in one place each.</li>
+</ul>
+</div>
+<h2 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> For each pair, say whether the two URLs have the same origin, and why.</p>
+<ol>
+<li><code>http://localhost:5500/index.html</code> and <code>http://localhost:5500/app.js</code></li>
+<li><code>http://localhost:5500</code> and <code>http://localhost:8000</code></li>
+<li><code>http://localhost:8000</code> and <code>http://127.0.0.1:8000</code></li>
+<li><code>http://ledger.example.com</code> and <code>https://ledger.example.com</code></li>
+</ol>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li>Same origin: the scheme, host and port are equal; the path doesn't count.</li>
+<li>Different: the port is different.</li>
+<li>Different: the host is different (<code>localhost</code> and <code>127.0.0.1</code> are different names, even for the same computer).</li>
+<li>Different: the scheme is different (<code>http</code> and <code>https</code>; their default ports, 80 and 443, are different too).</li>
+</ol>
+</details>
+<p><strong>2.</strong> A colleague writes this function, and the page shows <code>undefined</code> instead of the balances, with no error in the console. What is wrong?</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">loadAccounts</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">API_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"/accounts"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">showAccounts</span><span class="p">(</span><span class="nx">accounts</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<details class="success">
+<summary>Solution</summary>
+<p>Two things. <code>fetch</code> returns a promise, and without <code>await</code>, <code>response</code> is the promise, not the response. And <code>response.json</code> without parentheses is the function itself, not its result; it must be called, <code>response.json()</code>, and awaited, because it also returns a promise. The correct lines are <code>const response = await fetch(API_BASE + "/accounts");</code> and <code>const accounts = await response.json();</code>. It should also check <code>response.ok</code> before reading the data.</p>
+</details>
+<p><strong>3.</strong> After adding a form, a <code>POST</code> from the page fails. In the <strong>Network</strong> tab you see a request <code>OPTIONS /api/transactions</code> with the status <code>400</code>, and no <code>POST</code>. The <code>GET</code>s of the page work. What is the most likely cause, and how do you fix it?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>The preflight was refused, so the browser never sent the <code>POST</code>. <code>CORSMiddleware</code> answers <code>400</code> to a preflight when the origin, the method or a header is not allowed. The <code>GET</code>s work, so the origin is allowed: most likely <code>POST</code> is missing from <code>allow_methods</code> (its default allows only <code>GET</code>). Add <code>"POST"</code> (and <code>"DELETE"</code> for the delete button) to <code>allow_methods</code>, restart the API if needed, and reload the page.</p>
+</details>
+<p><strong>4.</strong> Somebody suggests: "To stop other websites from using our API, let's restrict CORS to our own frontend." Does that protect the API? What does?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>No. CORS is enforced by browsers, only on JavaScript running in web pages. A script, <code>curl</code> or a server can send any request to the API and read the answer, whatever the CORS headers say. CORS protects the users of a browser from pages that would use their cookies against them; it doesn't protect the API. An API that must not be public needs authentication (a login, an API key or a token checked by the API on every request), and it must check every request it receives, as <code>ledger</code> already does with its business rules.</p>
+</details>
+<p><strong>5.</strong> The form of the page has <code>required</code> on every field, and the amount can only be typed in the field <code>amount</code>. Can the API remove its check that an amount has at most two decimals? Why?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>No. The checks of the page run in the user's browser, which the user controls: they can be removed with the developer tools, and any client can send requests to the API without the page at all (<code>curl</code>, a script, a mobile app). The page's checks only give a quicker answer to an honest user. The API is the only place where a rule is guaranteed, so every rule must be checked there.</p>
+</details>
+<p><strong>6.</strong> For each application, would you use server-side or client-side rendering for its web page? Explain why.</p>
+<ol>
+<li>The public pages of an online shop, one per product, which people find through search engines.</li>
+<li>The dashboard of <code>ledger</code>, used after logging in, whose API also serves a mobile app.</li>
+</ol>
+<details class="success">
+<summary>Solution</summary>
+<ol>
+<li>Server-side rendering. Each product page must appear complete at once and be read by search engines, and it changes little between requests. A complete HTML from the server gives both.</li>
+<li>Client-side rendering. The API already exists for the mobile app, so the web page can be one more client of it, and a dashboard updates its balances and tables without reloading. Search engines don't matter for a page that needs a login. The cost is the second origin: the API must allow the page with CORS.</li>
+</ol>
+</details>
+<p><a class="md-button" href="../"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Back to the session</a> <a class="md-button md-button--primary" href="../lab/">Next: Lab <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Frontend fundamentals and API consumption">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Frontend fundamentals and API consumption
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lab/" class="md-footer__link md-footer__link--next" aria-label="Next: Lab: a web page for the ledger">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Lab: a web page for the ledger
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../assets/katex.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
